@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CENTAC AI Admin</title>
+<style>
+:root{--bg:#f4f7fa;--card:#fff;--ink:#1b2733;--mut:#5a6b7d;--pri:#0b4f8a;--bad:#b3261e;--ok:#1b7a3d;--line:#dde4ec}
+@media(prefers-color-scheme:dark){:root{--bg:#10171e;--card:#18222c;--ink:#e6edf3;--mut:#9fb0c0;--pri:#5aa9f0;--line:#2a3846}}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 "Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--pri);color:#fff;padding:12px 20px;display:flex;justify-content:space-between;align-items:center}
+main{max-width:1180px;margin:0 auto;padding:18px}nav{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+button,input,select{font:inherit}button{background:var(--pri);color:#fff;border:0;border-radius:6px;padding:7px 12px;cursor:pointer}
+button.alt{background:transparent;color:var(--pri);border:1px solid var(--pri)}button.on{outline:2px solid var(--ink)}
+input,select{padding:7px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px;overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13.5px}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.tag{padding:1px 8px;border-radius:10px;font-size:12px;background:var(--line)}.bad{color:var(--bad)}.ok{color:var(--ok)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.grid div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px}.grid b{font-size:22px;display:block}
+:focus-visible{outline:3px solid #f5a623;outline-offset:2px}#msg{color:var(--bad);min-height:1.4em}
+</style></head><body>
+<header><b>CENTAC AI administration</b><button class="alt" id="out" style="display:none;color:#fff;border-color:#fff">Sign out</button></header>
+<main>
+<section id="login" class="card" style="max-width:380px;margin:40px auto"><h2>Sign in</h2>
+<p><label>Email<br><input id="em" type="email" autocomplete="username" style="width:100%"></label></p>
+<p><label>Password<br><input id="pw" type="password" autocomplete="current-password" style="width:100%"></label></p>
+<button id="go">Sign in</button><p id="msg" role="alert"></p></section>
+<section id="app" style="display:none"><nav id="tabs"></nav><div id="view"></div></section>
+</main>
+<script>
+var T=sessionStorage.getItem('t'),$=function(i){return document.getElementById(i)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function api(p,o){o=o||{};o.headers=Object.assign({Authorization:'Bearer '+T},o.headers||{});return fetch('/api/admin/'+p,o).then(function(r){if(r.status===401){logout();throw new Error('Session expired')}return r.json().then(function(j){if(!r.ok)throw new Error(j.detail||'Error');return j})})}
+function logout(){sessionStorage.removeItem('t');location.reload()}
+$('out').onclick=logout;
+$('go').onclick=function(){fetch('/api/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:$('em').value,password:$('pw').value})}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.detail);return j})}).then(function(j){T=j.token;sessionStorage.setItem('t',T);start()}).catch(function(e){$('msg').textContent=e.message})};
+var TABS={Overview:overview,'Needs review':function(){docs('needs_review=true')},Documents:function(){docs('')},Sync:sync,Questions:questions};
+function start(){if(!T)return;$('login').style.display='none';$('app').style.display='block';$('out').style.display='';
+ var n=$('tabs');n.innerHTML='';Object.keys(TABS).forEach(function(k){var b=document.createElement('button');b.className='alt';b.textContent=k;b.onclick=function(){[].forEach.call(n.children,function(x){x.classList.remove('on')});b.classList.add('on');TABS[k]().catch(function(e){$('view').innerHTML='<p class="bad">'+esc(e.message)+'</p>'})};n.appendChild(b)});n.firstChild.click()}
+function overview(){return api('analytics').then(function(a){var L={documents:'Documents',processed:'Processed',pending_review:'Awaiting review',failed:'Failed',ocr_pages:'OCR pages',questions:'Questions',unanswered:'Unanswered',avg_latency_ms:'Avg response (ms)',thumbs_down:'Not helpful'};
+ $('view').innerHTML='<div class="grid">'+Object.keys(L).map(function(k){return'<div><b>'+esc(a[k])+'</b>'+L[k]+'</div>'}).join('')+'</div><div class="card" style="margin-top:14px"><h3>Most asked</h3><table>'+a.top_questions.map(function(t){return'<tr><td>'+esc(t.q)+'</td><td>'+t.n+'</td></tr>'}).join('')+'</table></div>'})}
+var CATS=['Admission Notifications','Prospectuses','Eligibility Criteria','Counselling Schedules','Merit Lists','Seat Matrices','Allotment Results','Reservation Rules','Government Orders','Fee Structures','Important Announcements','Other Admission Documents'];
+function docs(qs){return api('documents'+(qs?'?'+qs:'')).then(function(d){
+ var up='<div class="card"><b>Upload a document</b> (PDF, DOCX, XLSX, CSV, TXT, HTML)<br><input type="file" id="f"> <input id="ti" placeholder="Title (optional)"> <button id="upb">Upload</button> <span id="um"></span></div>';
+ $('view').innerHTML=up+'<div class="card"><table><tr><th>#</th><th>Title</th><th>Category</th><th>Status</th><th>Version</th><th>Date</th><th></th></tr>'+d.map(function(x){
+  return'<tr><td>'+x.id+'</td><td>'+esc(x.title)+'<br><small>'+esc(x.review_reason||x.error)+'</small></td><td><select data-id="'+x.id+'" class="cat">'+CATS.map(function(c){return'<option'+(c==x.category?' selected':'')+'>'+c+'</option>'}).join('')+'</select></td>'+
+  '<td><span class="tag '+(x.status=='failed'?'bad':x.status=='processed'?'ok':'')+'">'+esc(x.status)+'</span> <span class="tag">'+esc(x.lifecycle)+'</span></td>'+
+  '<td>'+(x.related_to_id?esc(x.relation)+' #'+x.related_to_id+(x.relation_approved?' (approved)':' <button class="alt" data-ap="'+x.id+'">Approve</button>'):'-')+'</td>'+
+  '<td><input class="dt" data-id="'+x.id+'" value="'+esc(x.published_date||'')+'" placeholder="YYYY-MM-DD" size="10"></td>'+
+  '<td><button class="alt" data-rp="'+x.id+'">Reprocess</button> <button class="alt" data-hs="'+x.id+'">Mark historical</button></td></tr>'}).join('')+'</table></div>';
+ $('upb').onclick=function(){var f=$('f').files[0];if(!f)return;var fd=new FormData();fd.append('file',f);fd.append('title',$('ti').value);api('upload',{method:'POST',body:fd}).then(function(r){$('um').textContent='Uploaded: '+r.document.status;docs(qs)}).catch(function(e){$('um').textContent=e.message})};
+ [].forEach.call(document.querySelectorAll('.cat'),function(s){s.onchange=function(){patch(s.dataset.id,{category:s.value})}});
+ [].forEach.call(document.querySelectorAll('.dt'),function(s){s.onchange=function(){patch(s.dataset.id,{published_date:s.value})}});
+ [].forEach.call(document.querySelectorAll('[data-ap]'),function(b){b.onclick=function(){patch(b.dataset.ap,{approve_relation:true}).then(function(){docs(qs)})}});
+ [].forEach.call(document.querySelectorAll('[data-hs]'),function(b){b.onclick=function(){patch(b.dataset.hs,{lifecycle:'historical'}).then(function(){docs(qs)})}});
+ [].forEach.call(document.querySelectorAll('[data-rp]'),function(b){b.onclick=function(){api('documents/'+b.dataset.rp+'/reprocess',{method:'POST'}).then(function(){docs(qs)})}})})}
+function patch(id,body){return api('documents/'+id,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).catch(function(e){alert(e.message)})}
+function sync(){return api('sync-runs').then(function(r){$('view').innerHTML='<div class="card"><button id="sy">Run sync now</button> <span id="sm"></span></div><div class="card"><table><tr><th>Started</th><th>Status</th><th>Pages</th><th>Docs found</th><th>New</th><th>Updated</th><th>Failed</th><th>Log</th></tr>'+r.map(function(x){return'<tr><td>'+esc(x.started)+'</td><td class="'+(x.status=='failed'?'bad':'')+'">'+x.status+'</td><td>'+x.pages+'</td><td>'+x.found+'</td><td>'+x.new+'</td><td>'+x.updated+'</td><td>'+x.failed+'</td><td><small>'+esc(x.log)+'</small></td></tr>'}).join('')+'</table></div>';
+ $('sy').onclick=function(){api('sync',{method:'POST'}).then(function(){$('sm').textContent='Sync started. Refresh in a few minutes.'})}})}
+function questions(){return api('chats?low_confidence=true').then(function(c){$('view').innerHTML='<div class="card"><h3>Low-confidence and unanswered questions</h3><table><tr><th>Question</th><th>Answer</th><th>Conf.</th><th>Feedback</th><th>Correction note</th></tr>'+c.map(function(x){return'<tr><td>'+esc(x.question)+'</td><td><small>'+esc(x.answer)+'</small></td><td>'+x.confidence+'</td><td>'+(x.feedback||'')+'</td><td><input data-c="'+x.id+'" value="'+esc(x.correction)+'" size="24"></td></tr>'}).join('')+'</table></div>';
+ [].forEach.call(document.querySelectorAll('[data-c]'),function(i){i.onchange=function(){api('chats/'+i.dataset.c+'/correction',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({correction:i.value})})}})})}
+if(T)start();
+</script></body></html>

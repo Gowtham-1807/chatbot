@@ -1,0 +1,75 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CENTAC AI – Admission Assistant</title>
+<style>
+:root{--bg:#f3f6f9;--card:#fff;--ink:#17222d;--mut:#5b6b7b;--pri:#0b4f8a;--pri-ink:#fff;--line:#d9e1e9;--note:#fff4dc;--noteink:#7a4d00}
+@media(prefers-color-scheme:dark){:root{--bg:#0f161d;--card:#18222c;--ink:#e7eef5;--mut:#9db0c2;--pri:#4a9be8;--pri-ink:#071522;--line:#2a3947;--note:#3a2e12;--noteink:#f3cf84}}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{font:16px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;background:var(--bg);color:var(--ink);display:flex;flex-direction:column}
+header{background:var(--pri);color:var(--pri-ink);padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+header h1{margin:0;font-size:19px;font-weight:650}header p{margin:0;font-size:13px;opacity:.9}
+header button{background:transparent;color:inherit;border:1px solid currentColor;border-radius:6px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}
+main{flex:1;overflow-y:auto;padding:18px 14px}.wrap{max-width:760px;margin:0 auto}
+.m{padding:11px 14px;border-radius:14px;margin:0 0 12px;max-width:88%;overflow-wrap:anywhere}
+.u{background:var(--pri);color:var(--pri-ink);margin-left:auto;border-bottom-right-radius:4px;white-space:pre-wrap}
+.b{background:var(--card);border:1px solid var(--line);border-bottom-left-radius:4px}
+.b p{margin:0 0 8px}.b p:last-child{margin-bottom:0}.b ul{margin:4px 0 8px;padding-left:20px}.b li{margin:2px 0}
+.tbl{overflow-x:auto;margin:6px 0 10px}.b table{border-collapse:collapse;width:100%;font-size:14px}
+.b th,.b td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}.b th{background:var(--bg);font-weight:600}
+.note{background:var(--note);color:var(--noteink);border-radius:8px;padding:7px 10px;margin-top:8px;font-size:14px}
+.src{margin-top:10px;padding-top:8px;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}.src a{color:var(--pri)}
+.src b{display:block;color:var(--ink);margin-bottom:2px}
+.fb{margin-top:8px}.fb button{border:1px solid var(--line);background:transparent;color:var(--mut);border-radius:6px;padding:3px 10px;margin-right:6px;font:inherit;font-size:13px;cursor:pointer}
+.sug{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.sug button{border:1px solid var(--pri);color:var(--pri);background:var(--card);border-radius:18px;padding:7px 13px;font:inherit;font-size:14.5px;cursor:pointer;text-align:left}
+form{border-top:1px solid var(--line);background:var(--card);padding:12px 14px calc(12px + env(safe-area-inset-bottom))}
+form div{max-width:760px;margin:0 auto;display:flex;gap:10px}
+input{flex:1;font:inherit;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+form button{background:var(--pri);color:var(--pri-ink);border:0;border-radius:10px;padding:0 20px;font:inherit;font-weight:600;cursor:pointer}
+form button:disabled{opacity:.5}small{display:block;max-width:760px;margin:6px auto 0;color:var(--mut);font-size:12.5px}
+:focus-visible{outline:3px solid #f5a623;outline-offset:2px}
+@media(max-width:520px){header p{display:none}.m{max-width:95%}}
+</style></head><body>
+<header><div><h1>CENTAC AI</h1><p>Admission assistant for CENTAC Puducherry. Answers come from official documents.</p></div><button id="clr" type="button">New chat</button></header>
+<main id="main"><div class="wrap" id="msgs" aria-live="polite"></div></main>
+<form id="f"><div><input id="q" maxlength="500" autocomplete="off" placeholder="Ask about dates, eligibility, counselling, merit lists…" aria-label="Your question"><button id="go">Send</button></div>
+<small>Always confirm important dates and rules on the official CENTAC website.</small></form>
+<script>
+var msgs=document.getElementById('msgs'),q=document.getElementById('q'),go=document.getElementById('go'),main=document.getElementById('main'),hist=[],busy=false;
+function esc(t){return String(t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function inl(t){return esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(^|\s)_(.+?)_(?=\s|$)/g,'$1<i>$2</i>')}
+function md(t){var lines=String(t||'').replace(/\r\n?/g,'\n').split('\n'),out=[],i=0;
+ function cells(s){return s.trim().replace(/^\|/,'').replace(/\|$/,'').split('|').map(function(c){return c.trim()})}
+ function isSep(s){return /^\s*\|?(\s*:?-{2,}:?\s*\|)+\s*:?-{2,}:?\s*\|?\s*$/.test(s)}
+ while(i<lines.length){var l=lines[i];
+  if(!l.trim()){i++;continue}
+  if(l.indexOf('|')>=0&&i+1<lines.length&&isSep(lines[i+1])){
+   var hdr=cells(l);i+=2;var h='<div class="tbl"><table><thead><tr>'+hdr.map(function(c){return'<th>'+inl(c)+'</th>'}).join('')+'</tr></thead><tbody>';
+   while(i<lines.length&&lines[i].indexOf('|')>=0&&lines[i].trim()){var row=cells(lines[i]);
+    h+='<tr>'+hdr.map(function(_,k){return'<td>'+inl(row[k]||'')+'</td>'}).join('')+'</tr>';i++}
+   out.push(h+'</tbody></table></div>');continue}
+  if(/^\s*[*-]\s+/.test(l)){var ul='<ul>';
+   while(i<lines.length&&/^\s*[*-]\s+/.test(lines[i])){ul+='<li>'+inl(lines[i].replace(/^\s*[*-]\s+/,''))+'</li>';i++}
+   out.push(ul+'</ul>');continue}
+  var p=[];while(i<lines.length&&lines[i].trim()&&!/^\s*[*-]\s+/.test(lines[i])&&!(lines[i].indexOf('|')>=0&&i+1<lines.length&&isSep(lines[i+1]))){p.push(inl(lines[i]));i++}
+  out.push('<p>'+p.join('<br>')+'</p>')}
+ return out.join('')}
+function add(c,h){var d=document.createElement('div');d.className='m '+c;d.innerHTML=h;msgs.appendChild(d);main.scrollTop=main.scrollHeight;return d}
+function safe(u){try{var x=new URL(u);return/^https?:$/.test(x.protocol)?x.href:''}catch(e){return''}}
+function start(){msgs.innerHTML='';hist=[];add('b','Hello! Ask me anything about CENTAC Puducherry admissions. Pick a question below or type your own.');
+ fetch('/api/suggestions').then(function(r){return r.json()}).then(function(l){var w=document.createElement('div');w.className='sug';l.forEach(function(t){var b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=function(){send(t)};w.appendChild(b)});msgs.appendChild(w)}).catch(function(){})}
+function send(t){t=(t||q.value).trim();if(!t||busy)return;busy=true;go.disabled=true;q.value='';
+ var s=msgs.querySelector('.sug');if(s)s.remove();add('u',esc(t));var w=add('b','Searching official documents…');
+ fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:t,history:hist.slice(-6)})})
+ .then(function(r){if(r.status===429)throw new Error('You are asking too quickly. Please wait a minute.');if(!r.ok)throw new Error('The service is unavailable. Please try again shortly.');return r.json()})
+ .then(function(d){var h=md(d.answer);if(d.note)h+='<div class="note">'+esc(d.note)+'</div>';
+  if(d.sources&&d.sources.length)h+='<div class="src"><b>Sources</b>'+d.sources.map(function(s){var u=s.url&&safe(s.url),x=esc(s.title)+', page '+s.page+(s.date?' ('+esc(s.date)+')':'')+(s.status==='superseded'?' [older version]':'');return(u?'<a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+x+'</a>':x)}).join('<br>')+'</div>';
+  h+='<div class="fb" data-id="'+d.id+'"><button type="button" data-r="1">Helpful</button><button type="button" data-r="-1">Not helpful</button></div>';
+  w.innerHTML=h;hist.push({role:'user',content:t},{role:'assistant',content:d.answer.slice(0,400)})})
+ .catch(function(e){w.textContent=e.message||'Something went wrong. Please try again.'})
+ .then(function(){busy=false;go.disabled=false;main.scrollTop=main.scrollHeight;q.focus()})}
+msgs.addEventListener('click',function(e){var b=e.target.closest('.fb button');if(!b)return;var p=b.parentNode;
+ fetch('/api/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:+p.dataset.id,rating:+b.dataset.r})});p.textContent='Thanks for your feedback.'});
+document.getElementById('f').onsubmit=function(e){e.preventDefault();send()};
+document.getElementById('clr').onclick=start;start();q.focus();
+</script></body></html>

@@ -1,0 +1,56 @@
+"""Proposes document relationships. NEVER auto-supersedes: an admin must approve (outline §6)."""
+import re
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+from .models import Document
+
+REVISION_WORDS = r"revised|revision|reschedul\w*|extended|extension|modified|updated|final|amended|supplementary"
+CORRECT_WORDS = r"corrigendum|correction|errata|erratum"
+AMEND_WORDS = r"addendum|amendment|addenda"
+_STOP = set("the of and for to in a an on at by with from is are".split())
+
+def _tokens(title: str):
+    t = re.sub(REVISION_WORDS + "|" + CORRECT_WORDS + "|" + AMEND_WORDS, " ", (title or "").lower())
+    t = re.sub(r"[^a-z0-9 ]", " ", t)
+    return {w for w in t.split() if w not in _STOP and len(w) > 1}
+
+def detect_relation(title: str) -> str:
+    t = (title or "").lower()
+    if re.search(CORRECT_WORDS, t): return "corrects"
+    if re.search(AMEND_WORDS, t): return "amends"
+    if re.search(REVISION_WORDS, t): return "supersedes"
+    return "none"
+
+def _sort_key(d: Document):
+    return (d.published_date or d.first_seen.date().isoformat(), d.id)
+
+def propose_relation(db: Session, doc: Document) -> None:
+    """Link `doc` to the most similar older document of the same category."""
+    mine = _tokens(doc.title)
+    if not mine:
+        return
+    rel = detect_relation(doc.title)
+    best, best_s = None, 0.0
+    for other in db.scalars(select(Document).where(Document.category == doc.category, Document.id != doc.id)):
+        if _sort_key(other) >= _sort_key(doc):
+            continue
+        theirs = _tokens(other.title)
+        if not theirs:
+            continue
+        s = len(mine & theirs) / len(mine | theirs)
+        if s > best_s:
+            best, best_s = other, s
+    if best and best_s >= 0.6 and not doc.relation_approved:
+        doc.related_to_id = best.id
+        doc.relation = rel if rel != "none" else "supersedes"
+        doc.needs_review = True
+        doc.review_reason = f"Possible {doc.relation} of #{best.id} ({best.title[:60]}), similarity {best_s:.2f}"
+
+def apply_approval(db: Session, doc: Document) -> None:
+    """Called when admin approves a relationship."""
+    doc.relation_approved = True
+    doc.needs_review = False
+    prev = db.get(Document, doc.related_to_id) if doc.related_to_id else None
+    if prev and doc.relation == "supersedes":
+        prev.lifecycle = "superseded"
+    # amends/corrects keep both documents current: they must be read together

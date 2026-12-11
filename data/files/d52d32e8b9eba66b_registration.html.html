@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>CENTAC - Govt. of Puducherry</title>
+	<!-- <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> -->
+	<link href="https://centacpuducherry.in/ugdegree_2026/assets/css/bootstrap.min.css" rel="stylesheet" />
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"/>
+	<link href="https://centacpuducherry.in/ugdegree_2026/assets/css/style.css" rel="stylesheet" />
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+	<style>
+	    .cl_blink{animation: blinker 1s linear infinite;}
+	@keyframes blinker {
+  50% {
+    color:#28a745!important;
+    font-weight:bold;
+    background:#ccc;
+  }
+  75% {
+    color:red;
+    font-weight:bold;
+    background:#ccc;
+  }
+  100% {
+    color:#28a745!important;
+    font-weight:bold;
+    background:#ccc;
+  }
+}
+	</style>
+</head>
+<body>
+	<div id="preloader">
+  <div id="status">&nbsp;</div>
+</div>
+	<header>
+		<div class="bgcolor text-white d-none d-sm-block">
+        <div class="container">
+          <div class="row d-flex justify-content-center text-center">
+            <div class="col-auto pt-2 pb-2" id="header_div">
+            	<a class="navbar-brand-top float-left " href="#">
+            		<img class="logo" src="https://centacpuducherry.in/ugdegree_2026/assets/images/logo.png" alt="logo">
+            	</a>
+            	<h6 class='mb-0'>GOVERNMENT OF PUDUCHERRY<!--Government of Puducherry <br>-->
+            	<br>DIRECTORATE OF HIGHER AND TECHNICAL EDUCATION</h6>
+            	<h4 class="text-nowrap mt-0 mb-0">CENTRALISED ADMISSION COMMITTEE (CENTAC) 2026-2027</h4>
+            	<h6 class="text-nowrap">Common Online Admission Portal to UG Non-NEET Courses<br> ( Non-NEET Professional, Arts, Science and Commerce )</h6>
+        	</div>
+          </div>
+        </div>
+      </div>
+      </header>
+      <nav class="navbar navbar-expand-sm navbar-light bg-white shadow" data-toggle="affix">
+		    <div class="mx-auto d-sm-flex d-block flex-sm-nowrap" style="visibility: hidden;" >
+
+		        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarsExample11" aria-expanded="false" aria-label="Toggle navigation">
+		            <span class="navbar-toggler-icon"></span>
+		        </button>
+		        <div class="collapse navbar-collapse text-center" id="navbarsExample11"> 
+		            <ul class="navbar-nav">
+		                
+		                <li class="nav-item active">
+		                    <a class="nav-link" href="https://centacpuducherry.in/ugdegree_2026/home">Home</a>
+		                </li>
+		                <li class="nav-item">
+		                   <a class="nav-link" href="https://centacpuducherry.in/ugdegree_2026/change_password">Change Password</a>
+		                </li>
+		                
+		                		                <li class="nav-item">
+		                    <a class="nav-link" href="https://centacpuducherry.in/ugdegree_2026/logout.html">Logout</a>
+		                </li>
+		                		                
+		                		            </ul>
+		        </div>
+		    </div>
+		</nav>
+		<main class="content">
+		<script>
+    // Run check every 10 seconds
+    setInterval(function () {
+        const targetTimeStr = document.getElementById("timehidden").value;
+
+        // Convert target time string (format: YmdHi) to JS Date
+        const year = parseInt(targetTimeStr.substring(0, 4));
+        const month = parseInt(targetTimeStr.substring(4, 6)) - 1; // JS months are 0-based
+        const day = parseInt(targetTimeStr.substring(6, 8));
+        const hour = parseInt(targetTimeStr.substring(8, 10));
+        const minute = parseInt(targetTimeStr.substring(10, 12));
+
+        const targetTime = new Date(year, month, day, hour, minute);
+        const currentTime = new Date();
+
+        if (currentTime >= targetTime) {
+            location.reload(); // Refresh the page
+        }
+    }, 100000); // Check every 100 seconds (10000 ms)
+</script><style>
+    /*section {*/
+    /*  background-image: url('assets/images/bg.jpg');*/
+    /*  background-size: cover;*/
+    /*  background-repeat: no-repeat;*/
+    /*  background-position: center;*/
+    /*}*/
+    
+    section {
+    position: relative;
+    background-image: url(assets/images/bg.jpg);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    /*height: 500px; */
+    overflow: hidden;
+}
+
+section::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgb(0 0 0 / 20%); /* Very mild black with 20% opacity */
+    /*pointer-events: none;*/
+}
+  </style>
+		<section>
+			<div class="container ">
+				<div class="row p-4">
+					<div class="col-sm-12 "  style="background-color: white;z-index: 2;">
+						<div class="shadow p-3 boxsize ">
+							<div class="row">
+								<div class="col-sm-12">
+									<div class="col text-center">
+										<button class="badge-pill btn-warning text-white"><b class="px-4">Registration</b></button>
+									</div>
+								</div>
+								<div class="col-sm-12 mt-4">
+									<h5 class="form-section"><i class="fa fa-eye"></i> User Registration <span class="text-danger">(Registration details once submitted cannot be changed)</span></h5>
+								</div>
+							</div>
+							<form id="signupForm" method="post" class="validation-css" action="https://centacpuducherry.in/ugdegree_2026/registration_add" >
+							  <div class="form-group row">
+							      
+							 							    
+							    <label for="name" class="col-sm-4 mt-3">Name of the Candidate (BLOCK LETTERS) : <p> ( As per H.Sc. Marksheet )</p> </label>
+							    <div class="col-sm-6 input-row">
+							      <input type="text" class="form-control mt-3 textonly" id="name" name="name" placeholder="Your Name" value=""  >
+							      
+							 								    </div>
+							    <div class="col-sm-2 input-row">
+							     
+							      <input type="text" class="form-control mt-3 textonly"  name="nameinitial" placeholder="Initial" value="">
+							 								    </div>
+							    <label for="fathername" class="col-sm-4 mt-3">Father's / Guardian's Name  (BLOCK LETTERS) : </label>
+							    <div class="col-sm-6">
+							      <input type="text" class="form-control mt-3 textonly" id="fathername" name="fathername" placeholder="Father Name" value="" >
+							    							    </div>
+							    <div class="col-sm-2 input-row">
+							     
+							      <input type="text" class="form-control mt-3 textonly"  name="fathernameinitial" placeholder="Initial" value="">
+							 								    </div>
+							    <label for="mothername" class="col-sm-4 mt-3">Mother's Name  (BLOCK LETTERS) : </label>
+							    <div class="col-sm-6">
+							      <input type="text" class="form-control mt-3 textonly" id="mothername" name="mothername" placeholder="Mother Name" value="" >
+							    							    </div>
+							    <div class="col-sm-2 input-row">
+							     
+							      <input type="text" class="form-control mt-3 textonly"  name="mothernameinitial" placeholder="Initial" value="">
+							 								    </div>
+							    <label for="email" class="col-sm-4 mt-3">email Id: </label>
+							    <div class="col-sm-8">
+							      <input type="email" class="form-control mt-3" id="email" name="email" placeholder="email Id" value="" >
+							 								    </div>
+							    <label for="mobile" class="col-sm-4 mt-3">Mobile Number: </label>
+							    <div class="col-sm-8">
+							      <input type="text" class="form-control mt-3 numberonly" id="mobile" name="mobile" placeholder="Mobile Number" value="" >
+							    							    </div>
+							    <label for="password" class="col-sm-4 mt-3">Password: </label>
+							    <div class="col-sm-8">
+							      <input type="password" class="form-control mt-3" id="password" name="password" placeholder="Password" value="" >
+							 								    </div>
+							    <label for="confirmpassword" class="col-sm-4 mt-3">Confirm password: </label>
+							    <div class="col-sm-8">
+							      <input type="password" class="form-control mt-3" id="confirmpassword" name="confirmpassword" placeholder="Confirm Password" value="" >
+							    							    </div>
+							    </div>
+							    <hr>
+							    <div class="row">
+							        <div class="col-sm-12 cell rightborder titletag">
+										<h6>Declaration</h6>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-sm-12 cell rightborder valid">
+										<input type="checkbox" name="checkvalue" class="mr-3 ml-2" required > I hereby accept to receive SMS and email messages from CENTAC regarding admission.
+									</div>
+							    </div>
+							    <div class="row">
+									<div class="col-sm-12 cell rightborder valid">
+										<input type="checkbox" name="brochure_acknowledgment" class="mr-3 ml-2" required > I acknowledge that I have read and understood all the information provided in the Brochure and Press Release.
+									</div>
+							    </div>
+							    <div class="row">
+							    <div class="col text-center mt-4">
+							    <button type="submit" id="submit" class="btn btn-success ">Register</button>
+							    <a class="btn btn-warning" href="https://centacpuducherry.in/ugdegree_2026/">Cancel</a>
+							    </div>
+							    <!-- <hr> -->
+							  </div>
+							</form>
+
+						</div>
+					</div>
+					
+					
+				</div>
+			</div>
+		</section>
+	
+<!-- grievance code start -->
+ <!-- grievance code end -->
+
+
+	</main>
+
+<footer class="footer">
+		<div class="container">
+			<div class="row d-flex justify-content-center text-center">
+				<div class="col-auto">
+					Copyright 2026 CENTAC - Govt. of Puducherry, All rights reserved.
+				</div>
+			</div>
+		</div>	
+	</footer>
+</body>
+
+	<script src="https://centacpuducherry.in/ugdegree_2026/assets/js/jquery.min.js"></script>
+	<script src="https://centacpuducherry.in/ugdegree_2026/assets/js/bootstrap.min.js"></script>
+	<script src="https://centacpuducherry.in/ugdegree_2026/assets/js/jquery.validate.min.js"></script>
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-confirm/3.3.2/jquery-confirm.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-confirm/3.3.2/jquery-confirm.min.js"></script>
+
+	<script type="text/javascript">
+		$(window).on('load', function() { // makes sure the whole site is loaded 
+  $('#status').fadeOut(); // will first fade out the loading animation 
+  $('#preloader').delay(350).fadeOut('slow'); // will fade out the white DIV that covers the website. 
+  $('body').delay(350).css({'overflow':'visible'});
+});
+
+
+        $(document).ready(function() {
+            // Ajax request on button click
+            $('#myButton').click(function() {
+                $.ajax({
+                    url: 'Application_controller/logout_check', // PHP script to handle the request
+                    type: 'POST', // HTTP method
+                    success: function(response) {
+                        if(response !== ''){
+                            $.confirm({
+                                title: 'Alert!',
+                                content: response,
+                                buttons: {
+                                    confirm: function () {
+                                        window.location.href = "https://centacpuducherry.in/ugdegree_2023/logout";
+                                    },
+                                    cancel: function () {
+                                        // $.alert('Canceled!');
+                                    }
+                                }
+                            });
+                        } else {
+                            window.location.href = "https://centacpuducherry.in/ugdegree_2023/logout";
+                        }
+                        
+                        
+                        // $.alert(response);
+                        // $.alert({
+                        //     title: 'Alert!',
+                        //     content: 'Simple alert!',
+                        // });
+                        // $('#result').html(response);
+                    }
+                });
+            });
+        });
+
+	</script>
+</html>
+<style type="text/css">
+      #myBtn {
+  display: block;
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  z-index: 99;
+  font-size: 18px;
+  border: none;
+  outline: none;
+  background-color: #460346;
+  color: white;
+  cursor: pointer;
+  padding: 15px;
+  border-radius: 8px;
+}
+</style>
+<script type="text/javascript">
+
+$(document).ready(function(){
+    $(".textonly").keypress(function(event){
+        var inputValue = event.charCode;
+        if(!(inputValue >= 64 && inputValue <= 90) && !(inputValue >= 97 && inputValue <= 122) && (inputValue != 32 && inputValue != 0)){
+            event.preventDefault();
+        }
+        // $('#input').html(inputValue);
+    });
+    
+    $(".textonly").keyup(function () {
+        $(this).val($(this).val().toUpperCase());
+    });
+    
+    $(".textonly").on("keyup",function(){
+       var get_name = $(this).val();
+       if(/^[a-z][a-z\s]*$/.test(get_name))
+       { }else{
+          $(this).val(get_name.replace(/[^a-zA-Z\s ]/gi, '').replace(/[_\s]/g, ' '));
+       }
+       $(this).val($(this).val().replace(/^\s+|\s+$|\s+(?=\s)/g, " "));
+       if(get_name.length > 2)
+       {
+          $(this).removeClass('invalid_my');
+          $(this).addClass('valid_my');
+       }
+       else
+       {
+          $(this).removeClass('valid_my');
+          $(this).addClass('invalid_my');
+       }
+    });
+    
+    $('.numberonly').keypress(function (e) {    
+        var charCode = (e.which) ? e.which : event.keyCode    
+        if (String.fromCharCode(charCode).match(/[^0-9]/g))    
+        return false;   
+    }); 
+    
+    if(0){
+    $('.nursing').hide();
+    $('.neet').hide();
+	
+	if ($('input[name="applyingfor"]').is(':checked')) {
+			if ($('input[name="applyingfor"]:checked').val() == 'nursing') {
+				$('.nursing').show();
+				$('.neet').hide();
+				// $('.showonly').show();
+			} else if ($('input[name="applyingfor"]:checked').val() == 'neet_candidate') {
+				$('.nursing').hide();
+				$('.neet').show();
+				// $('.showonly').show();
+			} else {
+				$('.nursing').hide();
+			    $('.neet').hide();
+			 //   $('.showonly').hide();
+			}
+		} else {
+			$('.nursing').hide();
+			$('.neet').hide();
+// 			$('.showonly').hide();
+		}
+		
+    $("input[name='applyingfor']").on('change',function(){
+    if ($('input[name="applyingfor"]').is(':checked')) {
+			if ($('input[name="applyingfor"]:checked').val() == 'nursing') {
+				$('.nursing').show();
+				$('.neet').hide();
+				// $('.showonly').show();
+			} else if ($('input[name="applyingfor"]:checked').val() == 'neet_candidate') {
+				$('.nursing').hide();
+				$('.neet').show();
+				// $('.showonly').show();
+			} else {
+				$('.nursing').hide();
+			    $('.neet').hide();
+			 //   $('.showonly').hide();
+			}
+		} else {
+			$('.nursing').hide();
+			$('.neet').hide();
+// 			$('.showonly').hide();
+		}
+    });		
+    }
+    
+});
+
+
+
+// $('.textonly').keypress(function (e) {
+//     var regex = new RegExp("^[a-zA-Z ]+$");
+//     var strigChar = String.fromCharCode(!e.charCode ? e.which : e.charCode);
+//     if (regex.test(strigChar)) {
+//         return true;
+//     }
+//     return false
+//   });
+  
+		$( document ).ready( function () {
+			$( "#signupForm" ).validate( {
+				rules: {
+				    
+				    // applyingfor: {
+				    //     required: true,
+				    // },
+				    // nursingentranceapplicationno: {
+		      //          required: function (element) {
+		      //              if($('input[name$="applyingfor"]:checked').val() == 'nursing'){
+		      //                  return true;
+		      //              } else {
+		      //                  return false;
+		      //              }
+		      //          }
+		      //      },
+		            
+		      //      neetapplicationno: {
+		      //          required: function (element) {
+		      //              if($('input[name$="applyingfor"]:checked').val() == 'neet_candidate'){
+		      //                  return true;
+		      //              } else {
+		      //                  return false;
+		      //              }
+		      //          }
+		      //      },
+		            
+		            
+					name: {
+						required: true,
+						minlength: 2
+					},
+					fathername: {
+						required: true,
+						minlength: 2
+					},
+				// 	nameinitial: {
+				// 		required: true,
+				// 		minlength: 1
+				// 	},
+				// 	fathernameinitial: {
+				// 		required: true,
+				// 		minlength: 1
+				// 	},
+					mothername: {
+						required: true,
+						minlength: 2
+					},
+				// 	mothernameinitial: {
+				// 		required: true,
+				// 		minlength: 1
+				// 	},
+					
+				 email: {
+				      required: true,
+				      email: true,
+				      // remote: "login_controller/emailcheck"
+				    },
+					mobile: {
+						required: true,
+						number: true,
+						minlength: 10,
+					},
+					password: {
+						required: true,
+						minlength: 8
+					},
+					confirmpassword: {
+						required: true,
+						// minlength: 8,
+						equalTo: "#password"
+					},
+				},
+				messages: {
+					name: {
+						required: "Please enter a Name",
+						minlength: "Your Name must consist of at least 2 characters"
+					},
+					nameinitial: {
+						required: "Please enter a Initial",
+						minlength: "Your Initial must consist of at least 1 characters"
+					},
+					fathername: {
+						required: "Please enter a Father / Guardian Name",
+						minlength: "Your Father / Guardian Name must consist of at least 2 characters"
+					},
+					fathernameinitial: {
+						required: "Please enter a Father / Guardian Initial",
+						minlength: "Your Father / Guardian Initial must consist of at least 1 characters"
+					},
+					mothername: {
+						required: "Please enter a Mother / Guardian Name",
+						minlength: "Your Mother / Guardian Name must consist of at least 2 characters"
+					},
+					mothernameinitial: {
+						required: "Please enter a Mother / Guardian Initial",
+						minlength: "Your Mother / Guardian Initial must consist of at least 1 characters"
+					},
+					email: {
+						required: "Please enter a email address",
+						email: "Please enter a valid email address",
+					},
+					mobile: {
+						required: "Please enter a Mobile Number",
+						number: "Please enter Number only",
+						minlength: "Please enter a valid mobile number"
+					},
+					password: {
+						required: "Please provide a password",
+						minlength: "Your password must be at least 8 characters long"
+					},
+					confirmpassword: {
+						required: "Please provide a Confirm Password",
+						equalTo: "Password Not Matching"
+					},
+				},
+				errorElement: "p",
+				errorPlacement: function ( error, element ) {
+					error.addClass( "help-block" );
+						error.insertAfter( element );
+				},
+				highlight: function ( element, errorClass, validClass ) {
+					$( element ).parents( ".col-sm-4" ).addClass( "has-error" ).removeClass( "has-success" );
+				},
+				unhighlight: function (element, errorClass, validClass) {
+					$( element ).parents( ".col-sm-4" ).addClass( "has-success" ).removeClass( "has-error" );
+				},
+				submitHandler: function(form) {
+			    	form.submit();
+			  	}
+
+			} );
+
+		} );
+
+
+ // email: {
+ //      required: true,
+ //      email: true,
+ //      remote: {
+ //        url: "check-email.php",
+ //        type: "post",
+ //        data: {
+ //          username: function() {
+ //            return $( "#username" ).val();
+ //          }
+ //        }
+ //      }
+ //    }
+
+</script>
+

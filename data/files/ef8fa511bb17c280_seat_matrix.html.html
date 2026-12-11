@@ -1,0 +1,281 @@
+<html lang="en"><head>
+  <meta charset="UTF-8">
+  <!--<meta http-equiv="Content-Type" content="text/html; charset=utf-8">-->
+  <!--<meta name="viewport" content="width=1024">-->
+  <meta name="viewport" content="width=1024, initial-scale=1.0">
+  <title>CENTAC</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <style>
+/* Wrapper ensures horizontal scroll if table overflows */
+.custom-merit-table-wrapper {
+  width: 100%;
+}
+
+/* Base table style */
+.custom-merit-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px auto;
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 16px;
+  background-color: #fff;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+  min-width: 800px;
+  font-weight: bold;
+}
+
+/* First row: Big header/title row */
+.custom-merit-table tr:first-child th {
+  background-color: #004d40;
+  color: #ffffff;
+  font-size: 16px;
+  text-align: center;
+  padding: 14px;
+}
+
+/* Second row: column headers */
+.custom-merit-table tr:nth-child(2) th {
+  background-color: #00796b;
+  color: #ffffff;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+/* Body rows */
+.custom-merit-table th,
+.custom-merit-table td {
+  border: 1px solid #ccc;
+  padding: 10px 12px;
+  text-align: center;
+  vertical-align: middle;
+}
+
+/* Stripe rows */
+.custom-merit-table tr:nth-child(even):not(:first-child):not(:nth-child(2)) {
+  background-color: #f9f9f9;
+}
+
+/* Hover rows */
+.custom-merit-table tr:hover:not(:first-child):not(:nth-child(2)) {
+  background-color: #f1f1f1;
+}
+
+/* Footer style rows */
+.custom-merit-table .header {
+  background-color: #dce775;
+  color: #000;
+  font-weight: bold;
+  text-align: left;
+  font-size: 15px;
+}
+
+/* Link styling */
+.custom-merit-table a {
+  color: #0066cc;
+  font-weight: bold;
+  text-decoration: none;
+}
+.custom-merit-table a:hover {
+  text-decoration: underline;
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+  .custom-merit-table {
+    font-size: 13px;
+    min-width: 100%; /* override to allow full width */
+  }
+  .custom-merit-table th,
+  .custom-merit-table td {
+    padding: 8px;
+  }
+}
+@media (max-width: 576px) {
+  .custom-merit-table {
+    font-size: 12px;
+    min-width: 100%; /* ensure it takes full width */
+  }
+  .custom-merit-table th,
+  .custom-merit-table td {
+    padding: 6px;
+  }
+  .custom-merit-table .header {
+    font-size: 13px;
+  }
+  .custom-merit-table-wrapper {
+    margin-left: calc(-1 * var(--container-padding));
+    width: calc(100% + var(--container-padding));
+  }
+  /*.right-img_src{display:none !important;;}*/
+}
+
+/*@media (min-width: 768px) {*/
+/*    .right-img_src {*/
+/*      display: none !important;*/
+/*    }*/
+/*  }*/
+
+
+@keyframes colorPulse {
+  0%, 100% { color: #ffeb3b; }
+  50% { color: #ffe600; }
+}
+.color-blink {
+  font-weight: bold;
+  animation: colorPulse 1.5s infinite ease-in-out;
+}
+
+.blinking{
+    		animation:blinkingText 3.0s infinite;background: none!important;
+		}
+		
+@keyframes blinkingText{
+    0%{     color: white;    }
+    49%{    color: white; }
+    60%{    color: yellow; }
+    99%{    color:white;  }
+    100%{   color: yellow;    }
+}
+
+.badge-publish {
+  display: inline-block;
+  background: linear-gradient(135deg, #f9d423, #ff4e50);
+  color: white;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-weight: bold;
+  font-size: 12px;
+  box-shadow: 0 0 8px rgba(255, 78, 80, 0.5);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); box-shadow: 0 0 8px rgba(255, 78, 80, 0.5); }
+  50% { transform: scale(1.05); box-shadow: 0 0 12px rgba(255, 78, 80, 0.7); }
+  100% { transform: scale(1); box-shadow: 0 0 8px rgba(255, 78, 80, 0.5); }
+}
+.badge-nil {
+  display: inline-block;
+  background: linear-gradient(135deg, #bdbdbd, #757575);
+  color: white;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-weight: bold;
+  font-size: 12px;
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.2);
+  opacity: 0.9;
+  letter-spacing: 0.5px;
+}
+</style>
+
+
+
+
+</head>
+<body>
+
+<!-- HELPDESK BAR -->
+<div class="text-center header_small" style="background:#00203f;font-weight: bold;color:#ffffff;">
+  HELPDESK : <i class="ri-phone-line"></i> 0413 2655570 | 0413 2655571 |
+  <i class="ri-time-line"></i> 10 a.m. to 5 p.m.
+</div>
+
+<!-- HEADER SECTION -->
+<section class="bg-white py-3" id="header_section" style="border-bottom: 1px solid #000;">
+  <div class="container">
+    <div class="row align-items-center text-center text-lg-start">
+
+      <!-- Left Image -->
+      <div class="col-4 col-md-2 text-start left-img">
+        <a href="https://centacpuducherry.in/">
+          <img src="https://centacpuducherry.in/images/logo.png" alt="logo" style="width: 65px; height: auto;">
+        </a>
+      </div>
+
+      <!-- Center Content -->
+      <div class="col-12 col-md-8 center-text">
+        <center>
+          <div class="mobile-center-text">
+            <h6 class="mb-0">GOVERNMENT OF PUDUCHERRY<br>DIRECTORATE OF HIGHER AND TECHNICAL EDUCATION</h6>
+            <h4 class="text-nowrap mt-1 mb-1">CENTRALISED ADMISSION COMMITTEE (CENTAC) 2025-2026</h4>
+            <h6 class="text-nowrap">COMMON ONLINE ADMISSION PORTAL TO ALL COLLEGES IN THE U.T. OF PUDUCHERRY</h6>
+          </div>
+        </center>
+      </div>
+
+      <!-- Right Image -->
+      <div class="col-4 col-md-2 text-end right-img">
+        <a href="https://centacpuducherry.in/">
+          <img class="right-img_src" src="https://centacpuducherry.in/images/Emblempy.png" alt="emblem" style="width: 100px; height: auto;">
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+
+            <div class="container mt-1">
+              <div class="custom-merit-table-wrapper">
+                <table class="custom-merit-table">
+                          <tr>
+                              <th colspan="5"><span style="font-size:20px;"> UG NON-NEET ARTS AND SCIENCE & PROFESSIONAL SEAT MATRIX - (2025 - 2026)</span>
+                                 <br><span class="color-blink"  style="color: #ffeb3b; font-weight: bold;font-size:20px;">Published on 18-08-2025</span>
+                              </th>
+                          </tr>
+                          <tr>
+                              <th>COURSE</th>
+                              <th>SEAT MATRIX</th>
+                          </tr>
+                    <tr>
+        			    <td class="">ARTS AND SCIENCE</td>
+        				<td><a href='https://drive.google.com/file/d/1Z2Km18CxiVCuuWyTn4slerwxgDADjwQa/view?usp=sharing' target="_BLANK">View</a></td>
+        			</tr>
+        			 <tr>
+        			    <td class="">B.TECH.</td>
+        				<td><a href='https://drive.google.com/file/d/1UWbiJfJ2yXQpS3Dec6GvsW2jFscWvGVS/view?usp=sharing' target="_BLANK">View</a></td>
+        			</tr>
+        			<tr>
+        			    <td class="">B.ARCH.</td>
+        				<td><a href='https://drive.google.com/file/d/1eeAmct7wJi6_8gqbPv7tjNFUIz-nf1tu/view?usp=sharing' target="_BLANK">View</a></td>
+        			</tr>
+        			<tr>
+        			    <td class="">B.A.LL.B.</td>
+        				<td><a href='https://drive.google.com/file/d/1-jtcCApr9bgUq7rD-OCFR7efBcOBzxtu/view?usp=sharing' target="_BLANK">View</a></td>
+        			</tr>
+        			<tr>
+        			    <td class="">B.V.SC. & A.H.</td>
+        				<td><a href='https://drive.google.com/file/d/1IOM6rjMBVJq-4OHfG5TBsn3rlpLkkqZi/view?usp=sharing' target="_BLANK">View</a></td>
+        			</tr>
+        			<tr>
+        			    <td class="">PAJANCOA AGRI & HORTI</td>
+        				<td><a href='https://drive.google.com/file/d/1P_kURwM6tb_ZAq2lieMBfi5Wk56H8Jx6/view?usp=sharing' target="_BLANK">View</a></td>
+        			</tr>
+        			<tr>
+        			    <td class="">SMVEC AGRI & HORTI</td>
+        				<td><a href='https://drive.google.com/file/d/1U1WrY5i0fRfGYftt7A4cnWwbNJMe2Jab/view?usp=sharing' target="_BLANK">View</a></td>
+        			</tr>
+        			<tr>
+        			    <td class="">PARA MEDICAL</td>
+        				<td><a href='https://drive.google.com/file/d/1UyS8GmhikAhcJ2ftHJQstNW-tmeg68OS/view?usp=sharing' target="_BLANK">View</a></td>
+        			</tr>
+        			<tr>
+        			    <td class="">RRU - BA CRIMINOLOGY</td>
+        				<td><a href='https://drive.google.com/file/d/1juuad_G09r1w6RqHl30CwJtU6Z6PiMm0/view?usp=sharing' target="_BLANK">View</a></td>
+        			</tr>
+        			<tr>
+        			    <td class="">AUROVILLE INSTITUTE OF APPLIED TECHNOLOGY</td>
+        				<td><a href='https://drive.google.com/file/d/1j5Dprapit0fBw4hEqEWJyguJ6H3qOzSd/view?usp=sharing' target="_BLANK">View</a></td>
+        			</tr>
+        			
+                </table>
+                </div>
+            </div>
+
+
+
+
+<veepn-lock-screen><style>@font-face{font-family:FigtreeVF;src:url(chrome-extension://majdfhpaihoncoakbjgbdhglocklcgno/fonts/FigtreeVF.woff2) format("woff2 supports variations"),url(chrome-extension://majdfhpaihoncoakbjgbdhglocklcgno/fonts/FigtreeVF.woff2) format("woff2-variations");font-weight:100 1000;font-display:swap}</style></veepn-lock-screen><veepn-guard-alert><style>@font-face{font-family:FigtreeVF;src:url(chrome-extension://majdfhpaihoncoakbjgbdhglocklcgno/fonts/FigtreeVF.woff2) format("woff2 supports variations"),url(chrome-extension://majdfhpaihoncoakbjgbdhglocklcgno/fonts/FigtreeVF.woff2) format("woff2-variations");font-weight:100 1000;font-display:swap}</style></veepn-guard-alert></body></html>

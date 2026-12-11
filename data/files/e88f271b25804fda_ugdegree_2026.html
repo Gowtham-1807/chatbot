@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>CENTAC - Govt. of Puducherry</title>
+	<!-- <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> -->
+	<link href="https://centacpuducherry.in/ugdegree_2026/assets/css/bootstrap.min.css" rel="stylesheet" />
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"/>
+	<link href="https://centacpuducherry.in/ugdegree_2026/assets/css/style.css" rel="stylesheet" />
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+	<style>
+	    .cl_blink{animation: blinker 1s linear infinite;}
+	@keyframes blinker {
+  50% {
+    color:#28a745!important;
+    font-weight:bold;
+    background:#ccc;
+  }
+  75% {
+    color:red;
+    font-weight:bold;
+    background:#ccc;
+  }
+  100% {
+    color:#28a745!important;
+    font-weight:bold;
+    background:#ccc;
+  }
+}
+	</style>
+</head>
+<body>
+	<div id="preloader">
+  <div id="status">&nbsp;</div>
+</div>
+	<header>
+		<div class="bgcolor text-white d-none d-sm-block">
+        <div class="container">
+          <div class="row d-flex justify-content-center text-center">
+            <div class="col-auto pt-2 pb-2" id="header_div">
+            	<a class="navbar-brand-top float-left " href="#">
+            		<img class="logo" src="https://centacpuducherry.in/ugdegree_2026/assets/images/logo.png" alt="logo">
+            	</a>
+            	<h6 class='mb-0'>GOVERNMENT OF PUDUCHERRY<!--Government of Puducherry <br>-->
+            	<br>DIRECTORATE OF HIGHER AND TECHNICAL EDUCATION</h6>
+            	<h4 class="text-nowrap mt-0 mb-0">CENTRALISED ADMISSION COMMITTEE (CENTAC) 2026-2027</h4>
+            	<h6 class="text-nowrap">Common Online Admission Portal to UG Non-NEET Courses<br> ( Non-NEET Professional, Arts, Science and Commerce )</h6>
+        	</div>
+          </div>
+        </div>
+      </div>
+      </header>
+      <nav class="navbar navbar-expand-sm navbar-light bg-white shadow" data-toggle="affix">
+		    <div class="mx-auto d-sm-flex d-block flex-sm-nowrap" style="visibility: hidden;" >
+
+		        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarsExample11" aria-expanded="false" aria-label="Toggle navigation">
+		            <span class="navbar-toggler-icon"></span>
+		        </button>
+		        <div class="collapse navbar-collapse text-center" id="navbarsExample11"> 
+		            <ul class="navbar-nav">
+		                
+		                <li class="nav-item active">
+		                    <a class="nav-link" href="https://centacpuducherry.in/ugdegree_2026/home">Home</a>
+		                </li>
+		                <li class="nav-item">
+		                   <a class="nav-link" href="https://centacpuducherry.in/ugdegree_2026/change_password">Change Password</a>
+		                </li>
+		                
+		                		                <li class="nav-item">
+		                    <a class="nav-link" href="https://centacpuducherry.in/ugdegree_2026/logout.html">Logout</a>
+		                </li>
+		                		                
+		                		            </ul>
+		        </div>
+		    </div>
+		</nav>
+		<main class="content">
+		<script>
+    // Run check every 10 seconds
+    setInterval(function () {
+        const targetTimeStr = document.getElementById("timehidden").value;
+
+        // Convert target time string (format: YmdHi) to JS Date
+        const year = parseInt(targetTimeStr.substring(0, 4));
+        const month = parseInt(targetTimeStr.substring(4, 6)) - 1; // JS months are 0-based
+        const day = parseInt(targetTimeStr.substring(6, 8));
+        const hour = parseInt(targetTimeStr.substring(8, 10));
+        const minute = parseInt(targetTimeStr.substring(10, 12));
+
+        const targetTime = new Date(year, month, day, hour, minute);
+        const currentTime = new Date();
+
+        if (currentTime >= targetTime) {
+            location.reload(); // Refresh the page
+        }
+    }, 100000); // Check every 100 seconds (10000 ms)
+</script>		<section>
+			<div class="container-fluid ">
+				<div class="row p-4 mb-5">
+					<div class="col-sm-9 ">
+						<div class="shadow p-3 boxsize">
+							<ul class="nav nav-tabs" id="myTab" role="tablist">
+							  <li class="nav-item">
+							    <a class="nav-link active" id="home-tab" data-toggle="tab" href="#news" role="tab" aria-controls="news" aria-selected="true">News And Events</a>
+							  </li>
+							  <li class="nav-item">
+							    <a class="nav-link" data-toggle="tab" href="#info" role="tab" aria-controls="info" aria-selected="false">Information Brochure</a>
+							  </li>
+
+							  <li class="nav-item">
+							    <a class="nav-link" data-toggle="tab" href="#meritlist" role="tab" aria-controls="meritlist" aria-selected="false">Merit List</a>
+							  </li>
+
+							  <li class="nav-item">
+							    <a class="nav-link" data-toggle="tab" href="#allotment" role="tab" aria-controls="allotment" aria-selected="false">Allotment List</a>
+							  </li>
+
+							</ul>
+							<div class="tab-content" id="myTabContent">
+							  <div class="tab-pane fade show active" id="news" role="tabpanel" aria-labelledby="home-tab">
+							      							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1zfdY1Ye3Y5Q-urX32Hx6CRNPyvUYIjO1/view?usp=sharing" class="text-success" target="_BLANK">[10-11-2026] - REVISED STRAY COUNSELLING SCHEDULE FOR B.A.LL.B./B.B.A.LL.B. (5 YEARS) ON 11/11/2026 (WEDNESDAY)</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1VlfhiR-63BXB_735fxutnv6kZ5nPR04y/view?usp=sharing" class="text-success" target="_BLANK">[07-11-2026] - NOTIFICATION FOR ADMISSION TO B.SC. NURSING UNFILLED GOVERNEMNT QUOTA SEATS FOR THE ACADEMIC YEAR 2026-2027</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1YikyijdylBf2pqq7zC5nq45_EOd9Mbyj/view?usp=sharing" class="text-success" target="_BLANK">[07-11-2026] - LIST OF VACANCIES IN B.SC. NURSING AFTER MOPUP-2 ADMISSION</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/192cW4Di6wOgC39jjyUxYJ-0YsdQCIp4Q/view?usp=sharing" class="text-success" target="_BLANK">[06-11-2026] - PHYSICAL STRAY COUNSELLING SCHEDULE FOR 4 VACANT SEATS IN B.A.LL.B. (5 YEARS) ON 11/11/2026 (WEDNESDAY)</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1VlcKIiWofKz-aF9kd_ul43Dxpj-ylI-m/view?usp=sharing" class="text-success" target="_BLANK">[30-10-2026] - NOTICE : MOP UP-2 ROUND PROVISIONAL ALLOTMENT LIST FOR UG NON-NEET PROFESSIONAL / ARTS, SCIENCE & COMMERCE COURSES FOR THE ACADEMIC YEAR 2026-2027</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1gwZ9johSX3OgS9tkEWGjZ-0dBcCJhE3j/view?usp=sharing" class="text-success" target="_BLANK">[29-10-2026] - NOTICE : MOP UP-2 ROUND DRAFT ALLOTMENT LIST FOR UG NON-NEET PROFESSIONAL / ARTS, SCIENCE & COMMERCE COURSES FOR THE ACADEMIC YEAR 2026-2027</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://centacpuducherry.in/htmlpages/2026/UgNonNeet_2026/round_mopup_2_updated_eligible_list.html" class="text-success" target="_BLANK">[29-10-2026] - UPDATED LIST OF CANDIDATES WILLING TO PARTICIPATE IN MOPUP-2 ROUND - (2026 - 2027)</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1piJOw3nnkIwLqXka--dAV8RcjlHrQbYN/view?usp=sharing" class="text-success" target="_BLANK">[29-10-2026] - NOTICE : UPDATED MOP UP-2 ROUND WILLING CANDIDATES LIST FOR UG NON-NEET PROFESSIONAL / ARTS, SCIENCE & COMMERCE COURSES FOR THE ACADEMIC YEAR 2026-2027</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/12Pxkbjo7FlFrZRTSmTHZohsm_mMhYjJb/view?usp=sharing" class="text-success" target="_BLANK">[29-10-2026] - LIST OF VACANCIES IN UG NON-NEET COURSES AFTER MOP UP ROUND</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1or5TgVHVJI1Cu6yn2UwiCr9PylLlc3J7/view?usp=sharing" class="text-success" target="_BLANK">[29-10-2026] - NOTICE : EXTENSION OF LAST DATE FOR SUBMISSION OF COURSE PREFERENCES FOR ONLINE MOP UP-2 ROUND FOR UG NON-NEET PROFESSIONAL, ARTS, SCIENCE & COMMERCE COURSES FOR THE ACADEMIC YEAR 2026 - 2027</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://centacpuducherry.in/htmlpages/2026/UgNonNeet_2026/round_mopup_1_eligible_list.html" class="text-success" target="_BLANK">[28-10-2026] - MOP UP-2 ROUND WILLING CANDIDATES LIST FOR UG NON-NEET PROFESSIONAL / ARTS, SCIENCE & COMMERCE COURSES  FOR THE ACADEMIC YEAR 2026-2027</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/194pBA59a0aBRa1mJqOaJMoZJhLihMA6F/view?usp=drivesdk" class="text-success" target="_BLANK">[28-10-2026] - NOTICE : MOP UP-2 ROUND WILLING CANDIDATES LIST FOR UG NON-NEET PROFESSIONAL / ARTS, SCIENCE & COMMERCE COURSES  FOR THE ACADEMIC YEAR 2026-2027</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1RE3DPo2-lLP7uOTrjaaUQL3E3INO0fVf/view?usp=drivesdk" class="text-success" target="_BLANK">[28-10-2026] - LIST OF VACANCIES IN UG NON-NEET COURSES AFTER MOPUP -1</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1bQqYvIt2vVxnPhlN0YxXFlXOSy9huc47/view?usp=sharing" class="text-success" target="_BLANK">[26-10-2026] - NOTICE : EXTENSION OF LAST DATE FOR SUBMISSION OF COURSE PREFERENCES FOR ONLINE MOP UP-2 ROUND FOR UG NON-NEET PROFESSIONAL, ARTS, SCIENCE & COMMERCE COURSES FOR THE ACADEMIC YEAR 2026 - 2027</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/12fhqcVonxvNxegPuiuxdeOk8KyR_mLRc/view?usp=sharing" class="text-success" target="_BLANK">[20-10-2026] - CHIEF SECRETARIAT - HIGHER AND TECHNICAL EDUCATION - G.O. NO. 24 - GUIDELINES FOR THE ADMISSION OF STUDENTS UNDER MERITORIOUS SPORTS PERSONS QUOTA IN THE POST GRADUATE COURSES - ORDERS - LSSUED.</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1VIkRaO7N-VCIH0FOfQwRBGWs4thXtZZz/view?usp=sharing" class="text-success" target="_BLANK">[20-10-2026] - CHIEF SECRETARIAT - HIGHER AND TECHNICAL EDUCATION - G.O. NO. 16 - GUIDELINES FOR THE ADMISSION OF STUDENTS UNDER MERITORIOUS SPORTS PERSONS QUOTA - RATIONALIZATION OF GAMES IN THE LIST OF SPORTS DISCIPLINES - ORDERS - LSSUED.</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1ZBckqWyRWoQR6GTPXdOAo0ZZOm1_RGVY/view?usp=drivesdk" class="text-success" target="_BLANK">[18-10-2026] - REVISED LIST OF VACANCIES IN UG NON-NEET COURSES AFTER MOP UP ROUND</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1GstiuYuf7tn7XGvdgouG7-hhCaF2C3Le/view?usp=sharing" class="text-success" target="_BLANK">[16-10-2026] - NOTICE : EXTENSION OF LAST DATE FOR SUBMISSION OF COURSE PREFERENCES FOR ONLINE MOP UP-2 ROUND FOR UG NON-NEET PROFESSIONAL, ARTS, SCIENCE & COMMERCE COURSES FOR THE ACADEMIC YEAR 2026 - 2027</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1nBrhfjyu6pOOv9K59zRECCywYO-xmxbq/view?usp=sharing" class="text-success" target="_BLANK">[16-10-2026] - LIST OF VACANCIES IN UG NON-NEET COURSES AFTER MOPUP ROUND</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1C01YdIfYo8axMNLQvFaXaE8h7xPh5NUV/view?usp=sharing" class="text-success" target="_BLANK">[16-10-2026] - MOPUP ROUND UG NON-NEET PROFESSIONAL ADMITTED LIST - (2026 - 2027)</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1-9U7JHDUrf4pgkH4-t0j1kqouJyeXva1/view?usp=sharing" class="text-success" target="_BLANK">[16-10-2026] - MOPUP ROUND UG NON-NEET ARTS, SCIENCE AND COMMERCE ADMITTED LIST - (2026 - 2027)</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1yG5XxrLP1pOJn0dZ_HdJmPCaW85zCYpi/view?usp=drivesdk" class="text-success" target="_BLANK">[10-10-2026] - NOTICE : SUBMISSION OF COURSE PREFERENCES FOR ONLINE MOP UP-2 ROUND FOR UG NON-NEET PROFESSIONAL, ARTS, SCIENCE & COMMERCE COURSES FOR THE ACADEMIC YEAR 2026 - 2027</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1yH0FrZoc62cGhG00baB2t8_knu6LYoPm/view?usp=sharing" class="text-success" target="_BLANK">[08-10-2026] - ADDITIONAL SEAT MATRIX FOR UG NON-NEET B.SC. NURSING</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/16juKuplJU_OVvXQPAPAbWj27a4_ICiB-/view?usp=sharing" class="text-success" target="_BLANK">[06-10-2026] - MOPUP ROUND - ADDITIONAL PROVISIONAL ALLOTMENT LIST FOR UG NON-NEET-BASED COURSES 2026-2027</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1jsuTofVW0VBqM6Zyl6o_nOWYFe0EiWDs/view?usp=sharing" class="text-success" target="_BLANK">[05-10-2026] - MOPUP ROUND - ADDITIONAL PROVISIONAL ALLOTMENT LIST FOR UG NON-NEET-BASED COURSES 2026-2027</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1CjW2egdPSh5FwT44Z2ZOTO4gUgaXwkiC/view?usp=drivesdk" class="text-success" target="_BLANK">[27-09-2026] - NOTICE : MOP UP ROUND PROVISIONAL ALLOTMENT LIST FOR UG NON-NEET PROFESSIONAL / ARTS, SCIENCE & COMMERCE COURSES  FOR THE ACADEMIC YEAR 2026-2027</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1t1LDCrz461TEQZgR6FhH-G16EHWUHKMx/view?usp=sharing" class="text-success" target="_BLANK">[26-09-2026] - NOTICE : MOP UP ROUND PROVISIONAL ALLOTMENT LIST FOR UG NON-NEET PROFESSIONAL / ARTS, SCIENCE & COMMERCE COURSES FOR THE ACADEMIC YEAR 2026-2027</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1o5Y9nESCykgBDqVr0R26eze5LW-8dlPD/view?usp=sharing" class="text-success" target="_BLANK">[25-09-2026] - NOTICE : MOP UP ROUND DRAFT ALLOTMENT LIST FOR UG NON-NEET PROFESSIONAL / ARTS, SCIENCE & COMMERCE COURSES FOR THE ACADEMIC YEAR 2026-2027</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://centacpuducherry.in/htmlpages/2026/UgNonNeet_2026/round_mopup_eligible_list.html" class="text-success" target="_BLANK">[24-09-2026] - LIST OF CANDIDATES ELIGIBLE FOR MOPUP ROUND - (2026 - 2027)</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1KlTRf_IbwonuYuF8xlfQO5kWuBYN-lLW/view?usp=sharing" class="text-success" target="_BLANK">[24-09-2026] - NOTICE : MOP UP ROUND EIGIBLE CANDIDATES MERIT LIST FOR UG NON-NEET PROFESSIONAL / ARTS, SCIENCE & COMMERCE COURSES FOR THE ACADEMIC YEAR 2026-2027</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1nggbXFHEECRNmM-j2T9P7uTSJWoVd1lz/view?usp=sharing" class="text-success" target="_BLANK">[24-09-2026] - LIST OF VACANCIES IN UG NON-NEET COURSES AFTER ROUND 3</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1_kpjw9UgZmairpnvt19m08HqvBX8pe5M/view?usp=sharing" class="text-success" target="_BLANK">[24-09-2026] - THIRD ROUND UG NON-NEET PROFESSIONAL ADMITTED LIST - (2026 - 2027)</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/14cBX2PidIraDNlLSOBTWsc02EImUkqAk/view?usp=sharing" class="text-success" target="_BLANK">[24-09-2026] - THIRD ROUND UG NON-NEET ARTS, SCIENCE AND COMMERCE ADMITTED LIST - (2026 - 2027)</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1UjPmWcGrVSM6oOxazzavux8nUxHdgYpm/view?usp=sharing" class="text-success" target="_BLANK">[24-09-2026] - NOTICE : EXTENSION OF LAST DATE FOR SUBMISSION OF COURSE PREFERENCES FOR ONLINE MOP UP ROUND FOR UG NON-NEET PROFESSIONAL, ARTS, SCIENCE & COMMERCE COURSES FOR THE ACADEMIC YEAR 2026 - 2027</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1gdSRWPwKK3LEikozRC2Q7r5YYriILmWX/view?usp=sharing" class="text-success" target="_BLANK">[24-09-2026] - UG NON-NEET : SEAT MATRIX FOR THE NEW COURSE B.TECH (ARTIFICIAL INTELLIGENCE AND DATA SCIENCE) IN PUDUCHERRY TECHNOLOGICAL UNIVERSITY</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/13peEmsCN2Cvw8_-FkZ0nnXL02BRMnEFt/view?usp=sharing" class="text-success" target="_BLANK">[19-09-2026] - NOTICE : SUBMISSION OF COURSE PREFERENCES FOR ONLINE MOP UP ROUND FOR UG NON-NEET PROFESSIONAL,  ARTS, SCIENCE & COMMERCE COURSES FOR THE ACADEMIC YEAR 2026 - 2027</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/11eu7Z8qjatbASXrKhHQeXlqaTY3jPt16/view?usp=sharing" class="text-success" target="_BLANK">[19-09-2026] - NOTICE : UG NON-NEET PROFESSIONAL COUNSELLING FOR SPECIAL RESERVATION SEATS IN B.SC. AGRICULTURE - WARD OF FARMERS & AGRICULTURE - VOCATIONAL STREAM</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1JRNcyxNgdnJQHwRPdV0KFJt6eTgtdtYs/view?usp=sharing" class="text-success" target="_BLANK">[18-09-2026] - PHASE - III - COUNSELLING SCHEDULE FOR PAJANCOA, KARAIKAL - B.SC. AGRICULTURE & B.SC. HORTICULTURE - ONLY FOR OTHER STATE SELF- SUPPORTING SEATS</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/17nW6k7gp51Xe5WLwK_Vy06hcz0De-pQJ/view?usp=sharing" class="text-success" target="_BLANK">[16-09-2026] - NOTICE : ROUND 3 PROVISIONAL ALLOTMENT LIST FOR UG NON-NEET PROFESSIONAL / ARTS, SCIENCE & COMMERCE COURSES FOR THE ACADEMIC YEAR 2026-2027</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1lm4Zp693ZEEDJLnB-zMggo6RgIwZ9AGY/view?usp=sharing" class="text-success" target="_BLANK">[15-09-2026] - NOTICE : ROUND 3 DRAFT ALLOTMENT LIST FOR UG NON-NEET PROFESSIONAL / ARTS, SCIENCE & COMMERCE COURSES FOR THE ACADEMIC YEAR 2026-2027</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://centacpuducherry.in/htmlpages/2026/UgNonNeet_2026/round_3_eligible_list.html" class="text-success" target="_BLANK">[14-09-2026] - LIST OF CANDIDATES ELIGIBLE FOR ROUND 3 - (2026 - 2027)</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1wXF8FdEyH6PtdNgjlqLq8QRDFJYVNs3W/view?usp=sharing" class="text-success" target="_BLANK">[14-09-2026] - NOTICE : ROUND 3 ELIGIBLE CANDIDATES MERIT LIST FOR UG NON-NEET PROFESSIONAL / ARTS, SCIENCE & COMMERCE COURSES FOR THE ACADEMIC YEAR 2026-2027</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1aLQo9sEQJ--nHXroiRhpiwO32BGMWi3o/view?usp=sharing" class="text-success" target="_BLANK">[11-09-2026] - NOTICE : VERIFICATION OF DATA OF CANDIDATES WHO APPLIED FRESH FOR UG NON-NEET PROFESSIONAL COURSES / UG ARTS, SCIENCE, COMMERCE COURSES FOR THE ACADEMIC YEAR 2026-2027</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1bHp2y_CkynfMkJ6gHeqH0pkDY2yZrIh8/view?usp=sharing" class="text-success" target="_BLANK">[10-09-2026] - LIST OF VACANCIES IN UG NON-NEET COURSES AFTER ROUND 2</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1-V6ME75y7HKQ1YHe9P-bljlEzXoU0-0f/view?usp=sharing" class="text-success" target="_BLANK">[10-09-2026] - SECOND ROUND UG NON-NEET ARTS, SCIENCE AND COMMERCE ADMITTED LIST - (2026 - 2027)</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1EQwYsuAThAkM3LRj_h1LBb0WdLYekLOd/view?usp=sharing" class="text-success" target="_BLANK">[10-09-2026] - SECOND ROUND UG NON-NEET PROFESSIONAL ADMITTED LIST - (2026 - 2027)</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1tu2Gi6duxoOxNudJmu4YQqZXwqxX54QK/view?usp=sharing" class="text-success" target="_BLANK">[09-09-2026] - NOTICE : SUBMISSION OF COURSE PREFERENCES FOR ROUND 3 ALLOTMENT OF UG  NON-NEET COURSES</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1qFJtPzvV2nEML1rPGWg5uzVkXZfR51yb/view?usp=sharing" class="text-success" target="_BLANK">[09-09-2026] - NOTICE : DRAFT MERIT LIST AND COUNSELLING SCHEDULE FOR BACHELOR OF NATUROPATHY AND YOGA SCIENCE (B.N.Y.S.) FOR THE ACADEMIC YEAR 2026 - 2027</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1I3Olmsi08tlAH25RqcvfTD9ath9arrWK/view?usp=drivesdk" class="text-success" target="_BLANK">[06-09-2026] - NOTICE : : RE-OPENING OF FRESH APPLICATION FOR UG NON-NEET PROFESSIONAL AND ARTS, SCIENCE AND COMMERCE COURSES FOR THE  ACADEMIC YEAR 2026-2027</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1t0evUP5nywDyF0iC0Y5a-rAuW_UcE847/view?usp=sharing" class="text-success" target="_BLANK">[05-09-2026] - NOTICE : ROUND 2 PROVISIONAL ALLOTMENT LIST FOR UG NON-NEET PROFESSIONAL / ARTS, SCIENCE & COMMERCE COURSES FOR THE ACADEMIC YEAR 2026-2027</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1brmPblRZVrBEnPLmT4AqKJP43lHRi8UF/view?usp=drivesdk" class="text-success" target="_BLANK">[04-09-2026] - NOTICE : ROUND 2 DRAFT ALLOTMENT LIST FOR UG NON-NEET PROFESSIONAL / ARTS, SCIENCE & COMMERCE COURSES  FOR THE ACADEMIC YEAR 2026-2027</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://centacpuducherry.in/htmlpages/2026/UgNonNeet_2026/updated_round_2_eligible_list.html" class="text-success" target="_BLANK">[03-09-2026] - UPDATED REVISED LIST OF CANDIDATES ELIGIBLE FOR ROUND 2 - (2026 - 2027)</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1BTwkPzlSlXG_annPGdmuM00WcAUBLPBe/view?usp=sharing" class="text-success" target="_BLANK">[03-09-2026] - NOTICE : UPDATED REVISED LIST OF CANDIDATES ELIGIBLE FOR ROUND 2 OF UG NON-NEET PROFESSIONAL / ARTS, SCIENCE & COMMERCE COURSES FOR THE ACADEMIC YEAR 2026-2027</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1jLGBqicff26MgfxBrEygoHDSIyZeHa4a/view?usp=sharing" class="text-success" target="_BLANK">[02-09-2026] - NOTICE : UPDATION OF COURSE PREFERENCES FOR ROUND 2 ALLOTMENT OF UG NON-NEET COURSES</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://centacpuducherry.in/htmlpages/2026/UgNonNeet_2026/Round_2_eligible_list_updated.html" class="text-success" target="_BLANK">[01-09-2026] - REVISED LIST OF CANDIDATES ELIGIBLE FOR ROUND 2 - (2026 - 2027)</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1ApCl8Gui-0Bmf2GVoiRINyGLaZLtZqBc/view?usp=sharing" class="text-success" target="_BLANK">[01-09-2026] - NOTICE : REVISED ROUND 2 ELIGIBLE CANDIDATES MERIT LIST FOR UG NON-NEET PROFESSIONAL / ARTS, SCIENCE & COMMERCE COURSES FOR THE ACADEMIC YEAR 2026-2027</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1ulK5ZSkqgWfZT6NwCN5LBkYD13GrOJbK/view?usp=sharing" class="text-success" target="_BLANK">[28-08-2026] - FEE STRUCTURE FOR MEDICAL (PG/UG)/ DENTAL (UG/PG)/ NURSING (DEGREE/DIPLOMA)/OTHER ALLIED AND HEALTHCARE COURSES IN UN-AIDED PRIVATE PROFESSIONAL EDUCATIONAL INSTITUTIONS FUNCTIONING IN THE UNION TERRITORY OF PUDUCHERRY FOR THE ACADEMIC YEAR 2026-27</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1TFG8VgzwcToR9Uftw51ikqGpMJ_HJ3rd/view?usp=sharing" class="text-success" target="_BLANK">[26-08-2026] - NOTICE : ROUND 2 ELIGIBLE CANDIDATES MERIT LIST FOR UG NON-NEET PROFESSIONAL / ARTS, SCIENCE & COMMERCE COURSES FOR THE ACADEMIC YEAR 2026-2027</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1A8Vomre53Lb94m7zwrWtWhTCS1oWDCck/view?usp=sharing" class="text-success" target="_BLANK">[21-08-2026] - LIST OF VACANCIES IN UG NON-NEET COURSES AFTER ROUND 1</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1G4H3w4hjkAKarzUeWsUDaAMkvm5KD-PP/view?usp=sharing" class="text-success" target="_BLANK">[21-08-2026] - FIRST ROUND UG NON-NEET PROFESSIONAL AND ARTS, SCIENCE AND COMMERCE ADMITTED LIST - (2026 - 2027)</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/145WPVCnGKK5g-706Aeit0woBPNjHBAgR/view?usp=sharing" class="text-success" target="_BLANK">[20-08-2026] - NOTICE : SUBMISSION OF COURSE PREFERENCES FOR ROUND 2 ALLOTMENT OF UG NON-NEET COURSES</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1V_JVR1cRD3wRQCnWIs1qWsQmSWRWMgpH/view?usp=sharing" class="text-success" target="_BLANK">[14-08-2026] - NOTICE : ROUND 1 PROVISIONAL ALLOTMENT LIST FOR UG NON-NEET PROFESSIONAL / ARTS, SCIENCE & COMMERCE COURSES FOR THE ACADEMIC YEAR 2026-2027</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/174XTQ9Y9szfunNoW4_nIalqWVypLqMiI/view?usp=sharing" class="text-success" target="_BLANK">[13-08-2026] - NOTICE : ROUND 1 DRAFT ALLOTMENT LIST FOR UG NON-NEET PROFESSIONAL / ARTS, SCIENCE & COMMERCE COURSES FOR THE ACADEMIC YEAR 2026-2027</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1FB50qfdoDZ5ZeQE8CVLwldNAXfjTH5j1/view?usp=sharing" class="text-success" target="_BLANK">[10-08-2026] - NOTICE : UPDATION OF COURSE PREFERENCES FOR UG NON-NEET COURSES</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://centacpuducherry.in/htmlpages/2026/UgNonNeet_2026/seat_matrix_ug_non_neet.html" class="text-success" target="_BLANK">[24-07-2026] - UG NON-NEET ARTS AND SCIENCE & PROFESSIONAL SEAT MATRIX - (2026 - 2027)</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1fqUJ3Puu-rXUg0KyarMasY7azQPUHw8W/view?usp=sharing" class="text-success" target="_BLANK">[31-07-2026] - NOTICE : EXTENSION OF LAST DATE SUBMISSION OF APPLICATION FOR UG NON-NEET - BACHELOR OF NATUROPATHY AND YOGA SCIENCE (B.N.Y.S.) COURSE FOR THE ACADEMIC YEAR 2026-2027</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1eQPX6q0-pMC2zRyRYLA0-iTAtIXWDtlU/view?usp=sharing" class="text-success" target="_BLANK">[30-07-2026] - NOTICE : DRAFT MERIT LIST OF CANDIDATES ELIGIBLE FOR MERITORIOUS SPORTS PERSON (MSP) QUOTA IN UG NON-NEET PROFESSIONAL COURSES / UG ARTS, SCIENCE, COMMERCE COURSES FOR THE ACADEMIC YEAR 2026-2027</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1JLluu67DqNdZOTshFkpF0eYBLNv_kHme/view?usp=sharing" class="text-success" target="_BLANK">[23-07-2026] - PHASE - II - COUNSELLING SCHEDULE FOR PAJANCOA, KARAIKAL - B.SC. AGRICULTURE & B.SC. HORTICULTURE - ONLY FOR OTHER STATE SELF- SUPPORTING SEATS</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1ZcWJqiFmbfe7ei5UYSYr-kjBrpRu_sss/view?usp=drivesdk" class="text-success" target="_BLANK">[21-07-2026] - NOTICE : ADMISSION NOTIFICATION FOR  UG NON-NEET - BACHELOR OF NATUROPATHY AND YOGA SCIENCE (B.N.Y.S.) COURSE  FOR THE ACADEMIC YEAR 2026-2027</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1UAYb-qqM42mLCcY5DtI7COAMq3ZIaSG3/view?usp=drivesdk" class="text-success" target="_BLANK">[20-07-2026] - NOTICE : SUBMISSION OF NEET SCORE CARD IN UG NON-NEET APPLICATION FOR B.SC. NURSING SELF-SUPPORTING SEATS & NRI SEATS</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1VMKbRGMR-eEl7PZlMReDBGWGOvJFepQw/view?usp=sharing" class="text-success" target="_BLANK">[17-07-2026] - CORRIGENDUM FOR UG NON-NEET INFORMATION BROCHURE - PART I - GENERAL INFORMATION - MERITORIOUS SPORTS PERSON (MSP) QUOTA</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1FvGDHgNmDn9WJhFqLwDlC3xJlQDFgAGs/view?usp=sharing" class="text-success" target="_BLANK">[17-07-2026] - CHIEF SECRETARIAT - HIGHER AND TECHNICAL EDUCATION - GUIDELINES FOR THE ADMISSION OF STUDENTS UNDER MERITORIOUS SPORTS PERSONS QUOTA - RATIONALIZATION OF GAMES IN THE LIST OF SPORTS DISCIPLINES - ORDERS - LSSUED.</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1HBy6rRAUEFPk6IlmTRi6epSMZfvw-rAC/view?usp=sharing" class="text-success" target="_BLANK">[14-07-2026] - PHASE - I - COUNSELLING SCHEDULE FOR PAJANCOA, KARAIKAL - B.SC. AGRICULTURE & B.SC. HORTICULTURE - ONLY FOR OTHER STATE SELF- SUPPORTING SEATS</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1oDl9tEU5GTZ0u6MrpNbr4OaQnG9xtJkb/view?usp=sharing" class="text-success" target="_BLANK">[09-07-2026] - NOTICE : DRAFT MERIT LIST FOR UG NON-NEET B.SC. NURSING - GOVERNMENT QUOTA SEATS FOR THE ACADEMIC YEAR 2026-2027</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/19ZJmCOoeba_tAAQDzMPBJK4ctGsEWBSr/view?usp=sharing" class="text-success" target="_BLANK">[05-07-2026] - ANSWER KEY FOR PUDUCHERRY NURSING ( GQ) ENTRANCE EXAMINATION (PNET) - 2026</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="#" class="text-success" target="_BLANK">[04-07-2026] - TO DOWNLOAD HALL TICKET FOR B.SC. NURSING ENTRANCE EXAMINATION, USE SMS OTP RECEIVED IN INBOX OR SPAM FOLDER</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="#" class="text-success" target="_BLANK">[01-07-2026] - LAST DATE FOR SUBMITTING OBJECTIONS, IF ANY, FOR UG NON-NEET COURSES HAS BEEN EXTENDED UPTO 04/07/2026,, 11.00 A.M.</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1r07n6D7jr2QPBWxFAsnTVMigQT7OKIt_/view?usp=sharing" class="text-success" target="_BLANK">[30-06-2026] - PRESS RELEASE (ENGLISH) : B.SC. NURSING ENTRANCE EXAMINATION (PNET - 2026) - DOWNLOADING HALL TICKET / ADMIT CARD - REG</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1jwcJEAypBV49UipVxmWTkcekPmt4y9my/view?usp=sharing" class="text-success" target="_BLANK">[25-06-2026] - NOTICE : EXTENSION OF LAST DATE FOR SUBMISSION OF OBJECTIONS FOR THE REVISED DRAFT MERIT LIST FOR UG NON-NEET PROFESSIONAL COURSES / UG ARTS, SCIENCE, COMMERCE COURSES FOR THE ACADEMIC YEAR 2026-2027</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1-WChs_muVvM75m_ZEVH-VRFLY71BCReX/view?usp=sharing" class="text-success" target="_BLANK">[23-06-2026] - NOTICE : REVISED DRAFT MERIT LIST UG NON-NEET PROFESSIONAL COURSES / UG ARTS, SCIENCE, COMMERCE COURSES FOR THE ACADEMIC YEAR 2026-2027</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1hyRuGwJCDkYqdbZPxTzzhZF0teM4b54x/view?usp=sharing" class="text-success" target="_BLANK">[17-06-2026] - NOTICE : DRAFT MERIT LIST UG NON-NEET PROFESSIONAL COURSES / UG ARTS, SCIENCE, COMMERCE COURSES FOR THE ACADEMIC YEAR 2026-2027</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1gQQEat81VbMlfyjraAeI66bLl_hGe4n-/view?usp=drivesdk" class="text-success" target="_BLANK">[12-06-2026] - REVISED SCHEDULE FOR B.SC. NURSING ENTRANCE EXAMINATION (PNET), PUDUCHERRY FOR GOVERNMENT QUOTA SEATS</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/10z5aW4hbzuj3mHNT1ZoHh9YDXFNu9RWr/view?usp=drivesdk" class="text-success" target="_BLANK">[12-06-2026] - CORRIGENDUM FOR UG NON-NEET BROCHURE 2026-2027 - PART-V : UNDERGRADUATE ARTS / SCIENCE / COMMERCE COURSES</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="#" class="text-success" target="_BLANK">[10-06-2026] - B.SC NURSING COMMON ENTRANCE TEST SCHEDULED ON 14.06.2026, STANDS POSTPONED AND THE FRESH DATE WILL BE ANNOUNCED  - DMS OFFICE</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1u7Lil1N5Mg8A72rVy_YvizzLkd8lD0zF/view?usp=sharing" class="text-success" target="_BLANK">[10-06-2026] - B.SC. NURSING ENTRANCE EXAMINATION (PNET) - SAMPLE QUESTING PAPER -2024</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1kH_Qsfg2ml4diFenCYCfDanqW3lrIfcs/view?usp=sharing" class="text-success" target="_BLANK">[10-06-2026] - B.SC. NURSING ENTRANCE EXAMINATION (PNET) - SAMPLE QUESTING PAPER -2025</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1KeeSttSOg4Mh5bJ5BELdWlpKZ9O60PBS/view?usp=sharing" class="text-success" target="_BLANK">[10-06-2026] - REVISED FEE STRUCTURE FOR WOMEN'S ENGINEERING COLLEGE - B.TECH. & B.COM. COURSES</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1dPFS7h9PKkrTxx3K1FA0J5c9JxGODe7S/view?usp=sharing" class="text-success" target="_BLANK">[07-06-2026] - PRESS RELEASE : PHYSICAL EXAMINATION OF PWD CANDIDATES WHO HAVE APPLIED TO CENTAC FOR ADMISSION TO UG NON-NEET COURSES FOR THE YEAR 2026-2027</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1l4oSykFSzPeXGnjdXa4o79xLFtkaWWm_/view?usp=sharing" class="text-success" target="_BLANK">[29-05-2026] - ADMISSION TERMS AND CONDITIONS B.SC NURSING PCET 2026-27</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1n-oWgxH5WO7_Go-hQK7guPGWKV0ewkpS/view?usp=sharing" class="text-success" target="_BLANK">[27-05-2026] - NOTICE : EXTENSION OF LAST DATE FOR SUBMISSION OF APPLICATION TO B.SC. NURSING ENTRANCE EXAMINATION - GOVERNMENT QUOTA</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1hxaOQgCCwFTm0H8oSYP5o4GKQaNae-1F/view?usp=drivesdk" class="text-success" target="_BLANK">[25-05-2026] - NOTICE : EXTENSION OF LAST DATE FOR SUBMISSION OF APPLICATION FOR UG NON-NEET COURSES</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="#" class="text-success" target="_BLANK">[18-05-2026] - SPORTS (MSP) CANDIDATES OF KARAIKAL REGION SHOULD SUBMIT COPY OF APPLICATION AND SELF ATTESTED COPY OF THE SPORTS CERTIFICATES AT HELP DESK, PERUNTHALAIVAR KAMARAJAR INSTITUTE OF ENGINEERING AND TECHNOLOGY (PKIET) IN PERSON ON OR BEFORE, 29/05/2026 5.00PM</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="#" class="text-success" target="_BLANK">[18-05-2026] - SPORTS (MSP) CANDIDATES OF PUDUCHERRY REGION SHOULD SUBMIT COPY OF APPLICATION AND SELF ATTESTED COPY OF THE SPORTS CERTIFICATES AT CENTAC OFFICE, KAMARAJAR MANIMANDABAM IN PERSON ON OR BEFORE, 29/05/2026 5.00PM.</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1641gFGTyJwOyE-XCeh9KkK6e4KMBiNX2/view?usp=sharing" class="text-success" target="_BLANK">[18-05-2026] - NOTICE(ENGLISH) : PUDUCHERRY NURSING ENTRANCE TEST (PNET-2026) FOR ADMISSION TO B.SC. (NURSING) GOVERNMENT QUOTA SEATS IN GOVERNMENT AND PRIVATE INSTITUTIONS IN THE U.T. OF PUDUCHERRY FOR THE ACADEMIC YEAR 2026-2027.</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1yX6I0-PEdeTjGOp7JBIuLq1Njbex76kH/view?usp=sharing" class="text-success" target="_BLANK">[18-05-2026] - NOTICE(TAMIL) : PUDUCHERRY NURSING ENTRANCE TEST (PNET-2026) FOR ADMISSION TO B.SC. (NURSING) GOVERNMENT QUOTA SEATS IN GOVERNMENT AND PRIVATE INSTITUTIONS IN THE U.T. OF PUDUCHERRY FOR THE ACADEMIC YEAR 2026-2027.</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1RHUKvuqZSaKhfuMy2qYdBXxuD8z2YBj_/view?usp=sharing" class="text-success" target="_BLANK">[18-05-2026] - PRESS RELEASE FROM DEPARTMENT OF HEALTH AND FAMILY WELFARE SERVICES FOR B.SC. NURSING ENTRANCE EXAMINATION - 2026</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1WapjpGjNx-w2LLC7WqO6g2TRaVV9KQP8/view?usp=sharing" class="text-success" target="_BLANK">[18-05-2026] - PRESS RELEASE (TAMIL) FROM DEPARTMENT OF HEALTH AND FAMILY WELFARE SERVICES FOR B.SC. NURSING ENTRANCE EXAMINATION - 2026</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1gsSuDYP9V65fblD-1wH2rSBXvNIcGfkK/view?usp=sharing" class="text-success" target="_BLANK">[14-05-2026] - NOTICE : ADMISSION NOTIFICATION TO UG NON-NEET PROFESSIONAL COURSES / UG ARTS, SCIENCE, COMMERCE COURSES FOR THE ACADEMIC YEAR 2026-2027</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1Wl-eUTvAJf8yyMaOFszxP6m2d9bSQEHz/view?usp=sharing" class="text-success" target="_BLANK">[14-05-2026] - NOTICE : TAMIL : ADMISSION NOTIFICATION TO UG NON-NEET PROFESSIONAL COURSES / UG ARTS, SCIENCE, COMMERCE COURSES FOR THE ACADEMIC YEAR 2026-2027</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1zUpsUXTmKBXnsdMYl_zLJnmXOoo0CKAK/view?usp=sharing" class="text-success" target="_BLANK">[17-04-2026] - NOTICE : FOR THE KIND ATTENTION OF ALL UG APPLICANTS (NEET & NON-NEET) FOR THE ACADEMIC YEAR 2026-2027</a></b></div>
+							            					  </div>
+
+							  <div class="tab-pane fade" id="info" role="tabpanel">
+							   							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1Npzxsevc6OmMev_cDt8jdnc0Xb_oeiqu/view?usp=sharing" class="text-success" target="_BLANK">[01-06-2026] - PART-VI : PERFORMING ARTS AND VISUAL ARTS COURSES (MUSIC / DANCE / VISUAL ARTS) - REVISED</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/12ZPwCkJeCjd-_h7PzQ2A-q_C8-tsXxW_/view?usp=sharing" class="text-success" target="_BLANK">[14-05-2026] - PART-I : GENERAL INFORMATION FOR UNDER GRADUATE NON-NEET COURSES</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1f3OnF_FiBeWx_rZbTyg9moPGlXIwQhKt/view?usp=sharing" class="text-success" target="_BLANK">[14-05-2026] - PART-II : UNDERGRADUATE PROFESSIONAL COURSES ENGINEERING AND ARCHITECTURE</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1GBWbmDChgoOnvYJuESHJatGhNPteZSoB/view?usp=drivesdk" class="text-success" target="_BLANK">[14-05-2026] - PART-III : UNDERGRADUATE PROFESSIONAL COURSES BIOLOGY- BASED DEGREE AND DIPLOMA</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1CUKdjjgPQ2ub5KuIQYF1AKvCkeMaiH8C/view?usp=sharing" class="text-success" target="_BLANK">[14-05-2026] - PART IV : UNDER GRADUATE PROFESSIONAL COURSES LAW (5 YEARS) AND VOCATIONAL (B.VOC.)</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1iX8aMIEIZrBgO1qVaBlhZT_eplqvrLsi/view?usp=sharing" class="text-success" target="_BLANK">[14-05-2026] - PART-V : UNDERGRADUATE ARTS / SCIENCE / COMMERCE COURSES</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1Ii7ClU0eA3w-OuxqqfUtWgDrFgy1wOxJ/view?usp=sharing" class="text-success" target="_BLANK">[14-05-2026] - PART VII : LIST OF ANNEXURES</a></b></div>
+							  							  </div>
+							  
+							  <div class="tab-pane fade" id="meritlist" role="tabpanel">
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1Vh_Ya-h_xGtMdWa8kowDwrfKJDycyIaT/view?usp=drivesdk" class="text-success" target="_BLANK">[28-10-2026] - UPDATED FINAL MERIT LIST FOR UG NON NEET MSP NON ELIGIBLE CANDIDATES 2026-2027</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1FhEWg56ZsxsLQd4Y3f43NOBh1xBWKndE/view?usp=drivesdk" class="text-success" target="_BLANK">[28-10-2026] - UPDATED FINAL MERIT LIST FOR UG NON NEET MSP ELIGIBLE CANDIDATES 2026- 2027</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1HAVZkqS6Amm2k5fZVYyi_5JwvvGwJjyE/view?usp=sharing" class="text-success" target="_BLANK">[16-09-2026] - B.N.Y.S COURSE - FINAL MERIT LIST - 2026-2027 BASED ON H.SC. SCORE</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1JPxSGmY2jgJDf6J0i0UsmJ8E88KjmtXo/view?usp=sharing" class="text-success" target="_BLANK">[09-09-2026] - B.N.Y.S COURSE - DRAFT MERIT LIST BASED ON H.SC. SCORE</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://centacpuducherry.in/htmlpages/2026/UgNonNeet_2026/round_2_eligible_list.html" class="text-success" target="_BLANK">[26-08-2026] - LIST OF CANDIDATES ELIGIBLE FOR ROUND 2 - (2026 - 2027)</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1gRF_93Cowlkhb5qQlCNlo5AZzWAL2TmL/view?usp=sharing" class="text-success" target="_BLANK">[14-08-2026] - OVERALL LIST OF CANDIDATES APPLIED FOR NON NEET COURSES (2026 - 2027)</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://centacpuducherry.in/htmlpages/2026/UgNonNeet_2026/round_1_eligible_list.html" class="text-success" target="_BLANK">[13-08-2026] - LIST OF CANDIDATES ELIGIBLE FOR UG NON-NEET PROFESSIONAL / ARTS, SCIENCE & COMMERCE COURSES ROUND 1 - (2026 - 2027)</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1wXlWDmGGlJ-IuWT56Ma_VeoNeYUyyeVU/view?usp=sharing" class="text-success" target="_BLANK">[04-08-2026] - FINAL MERIT LIST FOR UG NON-NEET MSP ELIGIBLE CANDIDATES (2026-27) , THE  MSP LIST SHALL BE SUBJECT TO THE OUTCOME OF W.P. NO. 28148 OF 2026 AND W.P. NO. 29331 OF 2026 PENDING FOR ADJUDICATION BEFORE THE HON'BLE HIGH COURT OF MADRAS.</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1tZWCobjHoJPcLPooBaMgT2eossQzfQ10/view?usp=sharing" class="text-success" target="_BLANK">[04-08-2026] - FINAL MERIT LIST FOR UG NON-NEET MSP NON-ELIGIBLE CANDIDATES (2026-27) , THE  MSP LIST SHALL BE SUBJECT TO THE OUTCOME OF W.P. NO. 28148 OF 2026 AND W.P. NO. 29331 OF 2026 PENDING FOR ADJUDICATION BEFORE THE HON'BLE HIGH COURT OF MADRAS.</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1bnL0QyZN6xr15wP8_Hyc5YPo9Ol2bROD/view?usp=sharing" class="text-success" target="_BLANK">[30-07-2026] - DRAFT MERIT LIST FOR UG NON-NEET MSP ELIGIBLE CANDIDATES (2026-27)</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/15q-uYYsS30rE0LHqpaXcaT0aXf6x4AxH/view?usp=sharing" class="text-success" target="_BLANK">[30-07-2026] - DRAFT MERIT LIST FOR UG NON-NEET MSP NON-ELIGIBLE CANDIDATES (2026-27)</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1mymgnF-O46adcpPv0w7K97qG03dpHKhj/view?usp=sharing" class="text-success" target="_BLANK">[14-07-2026] - MERIT LIST OF OTHER STATE CANDIDATES FOR PAJANCOA - B.SC. AGRICULTURE AND B.SC. HORTICULTURE - O.S. - SELF-SUPPORTING SEATS</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1r6AgDvQ9U8m3M1c-sBK9x0tL5-Hz2FQm/view?usp=sharing" class="text-success" target="_BLANK">[09-07-2026] - DRAFT MERIT LIST FOR B.SC. NURSING GOVERNMENT QUOTA SEATS (2026 - 2027)</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1mD5BOTbnZI2QQPM8QMIz7FLe25aezKgh/view?usp=sharing" class="text-success" target="_BLANK">[08-07-2026] - B.SC NURSING ENTRANCE TEST (PNET - 2026) MERIT LIST FOR THE GOVT. QUOTA SEATS 2026-2027 - DHFWS</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://centacpuducherry.in/htmlpages/2026/UgNonNeet_2026/Revised_draft_merit_list_ugNonNEET_23062026.html" class="text-success" target="_BLANK">[23-06-2026] - REVISED DRAFT MERIT LIST FOR UG NON-NEET (2026 - 2027)</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://centacpuducherry.in/htmlpages/2026/UgNonNeet_2026/Draft_merit_list_ugNonNEET_17062026.html" class="text-success" target="_BLANK">[17-06-2026] - DRAFT MERIT LIST FOR UG NON-NEET (2026 - 2027)</a></b></div>
+							  							  </div>
+							  <div class="tab-pane fade" id="allotment" role="tabpanel">
+							      							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1gf6oXkLteL4v1fYCCLJ14b5kHRphbuRf/view?usp=sharing" class="text-success" target="_BLANK">[11-11-2026] - STRAY ROUND (LAW) PROVISIONAL ALLOTMENT LIST - UG NON-NEET PROFESSIONAL COURSES (2026 - 2027)</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1bn4QZX8yOikvi5eQwGBQ0e_yDfVkCJuv/view?usp=sharing" class="text-success" target="_BLANK">[30-10-2026] - MOP UP 2 ROUND PROVISIONAL ALLOTMENT LIST FOR UG NON-NEET PROFESSIONAL / ARTS, SCIENCE & COMMERCE COURSES FOR THE ACADEMIC YEAR 2026-2027</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1PzjDXETZbekpMW2ZGSP4rkYg5-zqjZsN/view?usp=sharing" class="text-success" target="_BLANK">[29-10-2026] - MOP UP 2 ROUND DRAFT ALLOTMENT LIST FOR UG NON-NEET PROFESSIONAL / ARTS, SCIENCE & COMMERCE COURSES FOR THE ACADEMIC YEAR 2026-2027</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1O8kDp_dH4ZJGhLfrDM_Q_cx57TIoiiJ5/view?usp=sharing" class="text-success" target="_BLANK">[26-09-2026] - MOP UP ROUND PROVISIONAL ALLOTMENT LIST FOR UG NON-NEET PROFESSIONAL / ARTS, SCIENCE & COMMERCE COURSES FOR THE ACADEMIC YEAR 2026-2027</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/13-yuUezlkcZR5qiXqpvPFhlOrnsVP5Nd/view?usp=sharing" class="text-success" target="_BLANK">[25-09-2026] - MOP UP ROUND DRAFT ALLOTMENT LIST FOR UG NON-NEET PROFESSIONAL / ARTS, SCIENCE & COMMERCE COURSES FOR THE ACADEMIC YEAR 2026-2027</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1tbBxQbTkdBNhWwnUIONGin8OL0nvzbgj/view?usp=sharing" class="text-success" target="_BLANK">[16-09-2026] - ROUND 3 PROVISIONAL ALLOTMENT LIST - UG NON-NEET PROFESSIONAL AND ARTS, SCIENCE AND COMMERCE COURSES (2026 - 2027)</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/17N_o29pHi8RxxijtTcQJWJOjKTDx-tgR/view?usp=sharing" class="text-success" target="_BLANK">[15-09-2026] - ROUND 3 DRAFT ALLOTMENT LIST - UG NON-NEET PROFESSIONAL AND ARTS, SCIENCE AND COMMERCE COURSES (2026 - 2027)</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1HTxI6I5KIhYR_YEPrPC12tGbNH3sisaB/view?usp=drivesdk" class="text-success" target="_BLANK">[05-09-2026] - ROUND 2 PROVISIONAL ALLOTMENT LIST - UG NON-NEET PROFESSIONAL AND ARTS, SCIENCE AND COMMERCE COURSES - (2026 - 2027)</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/15ce8w_ES89HcP7e_eYpx3axQ6ilVnGWR/view?usp=drivesdk" class="text-success" target="_BLANK">[04-09-2026] - ROUND 2 DRAFT ALLOTMENT LIST - UG NON-NEET PROFESSIONAL AND ARTS, SCIENCE AND COMMERCE COURSES (2026 - 2027)</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1lI_H9gAJJBcrjt8ESegtPtdHeLT86Gnr/view?usp=sharing" class="text-success" target="_BLANK">[14-08-2026] - ROUND 1 PROVISIONAL ALLOTMENT LIST - UG NON-NEET PROFESSIONAL AND ARTS, SCIENCE AND COMMERCE COURSES - (2026 - 2027)</a></b></div>
+							  							        <div class="news_event"><i class="fa fa-hand-o-right"></i> <b><a href="https://drive.google.com/file/d/1FVGhkLOkEfmsOCAR6HX2HmZV8WiX-6Jk/view?usp=sharing" class="text-success" target="_BLANK">[13-08-2026] - ROUND 1 DRAFT ALLOTMENT LIST - UG NON-NEET PROFESSIONAL AND ARTS, SCIENCE AND COMMERCE COURSES (2026 - 2027)</a></b></div>
+							  							  </div>
+							</div>
+						</div>
+					</div>
+					<div class="col-sm-3 ">
+						<div class="shadow col text-center boxsize">
+												<!-- <h6 class="pt-4">Registration for EWS Candidate (B.V.Sc only) ?</h6> -->
+						<h6 class="pt-4">Registration for New Candidate</h6>
+						<!--<h6 class="pt-4">REGISTRATION OPEN FOR B.Sc. NURSING - GOVT. QUOTA & SELF-SUPPORTING SEATS</h6>-->
+						<!--<h6 class="pt-4">Registration for Puducherry Technological University - B.Tech. - Only for NRI / NRI Sponsored / OCI / OCI Sponsored / PIO / Foreign Nationals/ CIWGC.<br>Candidates already applied for UG Non-NEET courses, no need to apply again.</h6>-->
+						<a href="https://centacpuducherry.in/ugdegree_2026/registration.html"><button class="btn-primary badge-pill font-weight-bold"><b class="px-4">Click Here</b></button></a>
+						<hr>
+												<h6>Login <br>(Registered Candidates)</h6>
+						<form id="login" class="validation-css" method="post" action="https://centacpuducherry.in/ugdegree_2026/student/login"  autocomplete="off">
+							<div class="valid">
+								<input type="email" name="email" class="form-control mt-3"  autocomplete="off" placeholder="Your Email Id" value="">
+							</div>
+							<div class="valid">
+								<input type="password" name="password" class="form-control mt-3"  autocomplete="off" placeholder="Enter Password" value="">
+							</div>
+							<p></p>
+						<button type="submit" name="login" class="btn btn-danger my-2">Login</button>
+						<div class="clear-fix"></div>
+						<a class="mb-4" href="https://centacpuducherry.in/ugdegree_2026/forget_password">Forgot Password?</a>
+						</form>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+	
+<!-- grievance code start -->
+ <!-- grievance code end -->
+
+
+	</main>
+
+<footer class="footer">
+		<div class="container">
+			<div class="row d-flex justify-content-center text-center">
+				<div class="col-auto">
+					Copyright 2026 CENTAC - Govt. of Puducherry, All rights reserved.
+				</div>
+			</div>
+		</div>	
+	</footer>
+</body>
+
+	<script src="https://centacpuducherry.in/ugdegree_2026/assets/js/jquery.min.js"></script>
+	<script src="https://centacpuducherry.in/ugdegree_2026/assets/js/bootstrap.min.js"></script>
+	<script src="https://centacpuducherry.in/ugdegree_2026/assets/js/jquery.validate.min.js"></script>
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-confirm/3.3.2/jquery-confirm.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-confirm/3.3.2/jquery-confirm.min.js"></script>
+
+	<script type="text/javascript">
+		$(window).on('load', function() { // makes sure the whole site is loaded 
+  $('#status').fadeOut(); // will first fade out the loading animation 
+  $('#preloader').delay(350).fadeOut('slow'); // will fade out the white DIV that covers the website. 
+  $('body').delay(350).css({'overflow':'visible'});
+});
+
+
+        $(document).ready(function() {
+            // Ajax request on button click
+            $('#myButton').click(function() {
+                $.ajax({
+                    url: 'Application_controller/logout_check', // PHP script to handle the request
+                    type: 'POST', // HTTP method
+                    success: function(response) {
+                        if(response !== ''){
+                            $.confirm({
+                                title: 'Alert!',
+                                content: response,
+                                buttons: {
+                                    confirm: function () {
+                                        window.location.href = "https://centacpuducherry.in/ugdegree_2023/logout";
+                                    },
+                                    cancel: function () {
+                                        // $.alert('Canceled!');
+                                    }
+                                }
+                            });
+                        } else {
+                            window.location.href = "https://centacpuducherry.in/ugdegree_2023/logout";
+                        }
+                        
+                        
+                        // $.alert(response);
+                        // $.alert({
+                        //     title: 'Alert!',
+                        //     content: 'Simple alert!',
+                        // });
+                        // $('#result').html(response);
+                    }
+                });
+            });
+        });
+
+	</script>
+</html>
+<style type="text/css">
+      #myBtn {
+  display: block;
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  z-index: 99;
+  font-size: 18px;
+  border: none;
+  outline: none;
+  background-color: #460346;
+  color: white;
+  cursor: pointer;
+  padding: 15px;
+  border-radius: 8px;
+}
+</style>
+<script type="text/javascript">
+
+		$( document ).ready( function () {
+			$( "#login" ).validate( {
+				rules: {
+				 email: {
+				      required: true,
+				      email: true,
+				    },
+					password: {
+						required: true,
+						minlength: 8
+					},
+				},
+				messages: {
+					email: {
+						required: "Please enter a email address",
+						email: "Please enter a valid email address",
+					},
+					password: {
+						required: "Please provide a password",
+						minlength: "Your password must be at least 8 characters long"
+					},
+				},
+				errorElement: "p",
+				errorPlacement: function ( error, element ) {
+					error.addClass( "help-block" );
+						error.insertAfter( element );
+				},
+				highlight: function ( element, errorClass, validClass ) {
+					$( element ).parents( ".valid" ).addClass( "has-error" ).removeClass( "has-success" );
+				},
+				unhighlight: function (element, errorClass, validClass) {
+					$( element ).parents( ".valid" ).addClass( "has-success" ).removeClass( "has-error" );
+				},
+				submitHandler: function(form) {
+			    	form.submit();
+			  	}
+			} );
+
+		} );
+
+</script>
+<style>
+    .news_event{line-height: 40px;border: 1px solid #ccc;padding-left: 10px;}
+    .tab-content{overflow: hidden;overflow-y: scroll;}
+</style>

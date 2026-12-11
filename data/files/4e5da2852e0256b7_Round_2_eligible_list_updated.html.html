@@ -1,0 +1,545 @@
+<html lang="en"><head>
+  <meta charset="UTF-8">
+  <!--<meta http-equiv="Content-Type" content="text/html; charset=utf-8">-->
+  <!--<meta name="viewport" content="width=1024">-->
+  <meta name="viewport" content="width=1024, initial-scale=1.0">
+  <title>CENTAC</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <style>
+/* Wrapper ensures horizontal scroll if table overflows */
+.custom-merit-table-wrapper {
+  width: 100%;
+}
+
+/* Base table style */
+.custom-merit-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 16px;
+  background-color: #fff;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+  min-width: 800px;
+  font-weight: bold;
+}
+
+/* First row: Big header/title row */
+.custom-merit-table tr:first-child th {
+  background-color: #004d40;
+  color: #ffffff;
+  font-size: 16px;
+  text-align: center;
+  padding: 14px;
+}
+
+/* Second row: column headers */
+.custom-merit-table tr:nth-child(2) th {
+  background-color: #00796b;
+  color: #ffffff;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+/* Body rows */
+.custom-merit-table th,
+.custom-merit-table td {
+  border: 1px solid #ccc;
+  padding: 10px 12px;
+  text-align: center;
+  vertical-align: middle;
+}
+
+/* Stripe rows */
+.custom-merit-table tr:nth-child(even):not(:first-child):not(:nth-child(2)) {
+  background-color: #f9f9f9;
+}
+
+/* Hover rows */
+.custom-merit-table tr:hover:not(:first-child):not(:nth-child(2)) {
+  background-color: #f1f1f1;
+}
+
+/* Footer style rows */
+.custom-merit-table .header {
+  background-color: #dce775;
+  color: #000;
+  font-weight: bold;
+  text-align: left;
+  font-size: 15px;
+}
+
+/* Link styling */
+.custom-merit-table a {
+  color: #004d40;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+  .custom-merit-table {
+    font-size: 13px;
+    min-width: 100%; /* override to allow full width */
+  }
+  .custom-merit-table th,
+  .custom-merit-table td {
+    padding: 8px;
+  }
+}
+@media (max-width: 576px) {
+  .custom-merit-table {
+    font-size: 12px;
+    min-width: 100%; /* ensure it takes full width */
+  }
+  .custom-merit-table th,
+  .custom-merit-table td {
+    padding: 6px;
+  }
+  .custom-merit-table .header {
+    font-size: 13px;
+  }
+  .custom-merit-table-wrapper {
+    margin-left: calc(-1 * var(--container-padding));
+    width: calc(100% + var(--container-padding));
+  }
+  
+  /*.right-img_src{display:none !important;;}*/
+}
+
+/*@media (min-width: 768px) {*/
+/*    .right-img_src {*/
+/*      display: none !important;*/
+/*    }*/
+/*  }*/
+
+
+@keyframes colorPulse {
+  0%, 100% { color: #ffeb3b; }
+  50% { color: #ffe600; }
+}
+.color-blink {
+  font-weight: bold;
+  animation: colorPulse 1.5s infinite ease-in-out;
+}
+
+.blinking{
+    		animation:blinkingText 3.0s infinite;background: none!important;
+		}
+		
+@keyframes blinkingText{
+    0%{     color: white;    }
+    49%{    color: white; }
+    60%{    color: yellow; }
+    99%{    color:white;  }
+    100%{   color: yellow;    }
+}
+
+.badge-publish {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    background: linear-gradient(135deg, #0ebb9e, #004d40);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 50px;
+    box-shadow: 0 4px 12px rgba(13, 110, 253, 0.25);
+    border-left: 4px solid #ffeb3b;
+}
+
+.badge-publish::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: rgba(255,255,255,.25);
+    transform: skewX(-25deg);
+    animation: shine 3s infinite;
+}
+
+@keyframes shine {
+    100% {
+        left: 160%;
+    }
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); box-shadow: 0 0 8px rgba(255, 78, 80, 0.5); }
+  50% { transform: scale(1.05); box-shadow: 0 0 12px rgba(255, 78, 80, 0.7); }
+  100% { transform: scale(1); box-shadow: 0 0 8px rgba(255, 78, 80, 0.5); }
+}
+.badge-nil {
+  display: inline-block;
+  background: linear-gradient(135deg, #bdbdbd, #100202);
+  color: white;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-weight: bold;
+  font-size: 12px;
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.2);
+  opacity: 0.9;
+  letter-spacing: 0.5px;
+}
+</style>
+
+
+
+
+</head>
+<body>
+
+<!-- HELPDESK BAR -->
+<div class="text-center header_small" style="background:#00203f;font-weight: bold;color:#ffffff;">
+  HELPDESK : <i class="ri-phone-line"></i> 0413 2655570 | 0413 2655571 |
+  <i class="ri-time-line"></i> 10 a.m. to 5 p.m.
+</div>
+
+<!-- HEADER SECTION -->
+<section class="bg-white" id="header_section">
+  <div class="container" style="margin-top:0px;">
+    <div class="row align-items-center text-center text-lg-start">
+
+      <!-- Left Image -->
+      <div class="col-4 col-md-2 text-start left-img">
+        <a href="https://centacpuducherry.in/">
+          <img src="https://centacpuducherry.in/images/logo.png" alt="logo" style="width: 65px; height: auto;">
+        </a>
+      </div>
+
+      <!-- Center Content -->
+      <div class="col-12 col-md-8 center-text">
+        <center>
+          <div class="mobile-center-text">
+            <h6 class="mb-0">GOVERNMENT OF PUDUCHERRY<br>DIRECTORATE OF HIGHER AND TECHNICAL EDUCATION</h6>
+            <h4 class="text-nowrap mt-1 mb-1">CENTRALISED ADMISSION COMMITTEE (CENTAC) 2026-2027</h4>
+            <h6 class="text-nowrap">COMMON ONLINE ADMISSION PORTAL TO ALL COLLEGES IN THE U.T. OF PUDUCHERRY</h6>
+          </div>
+        </center>
+      </div>
+
+      <!-- Right Image -->
+      <div class="col-4 col-md-2 text-end right-img">
+        <a href="https://centacpuducherry.in/">
+          <img class="right-img_src" src="https://centacpuducherry.in/images/Emblempy.png" alt="emblem" style="width: 100px; height: auto;">
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+
+            <div class="container">
+              <div class="custom-merit-table-wrapper" style="opacity: 0.9;">
+                <table class="custom-merit-table" style="opacity: 0.9;">
+                          <tr>
+                                <th colspan="5" class="merit-notice">
+                                    <div class="notice-title">
+                                        <i class="ri-award-line"></i>
+                                        REVISED LIST OF CANDIDATES ELIGIBLE FOR ROUND 2 - (2026 - 2027)
+                                    </div>
+                            
+                                    <div class="notice-meta">
+                                        <div class="notice-date">
+                                            <i class="ri-calendar-event-line"></i>
+                                            <span style="color:white;">Published on </span>01-09-2026
+                                        </div>
+                                    
+                                        <!--<div class="notice-alert">-->
+                                        <!--    <i class="ri-error-warning-line"></i>-->
+                                        <!--    Objections, if any, may be submitted using dashboard login under Grievances Option ( -->
+                                        <!--    <a href="https://centacpuducherry.in/ugdegree_2026/" target="_blank">-->
+                                        <!--        Click Here-->
+                                        <!--    </a>-->
+                                        <!--     ) before <strong class="glow-highlight">27.08.2026, 01:00 P.M.</strong>-->
+                                        <!--</div>-->
+                                    </div>
+                                </th>
+                            </tr>
+                          <tr>
+                              <th>COURSE</th>
+                              <th>OVERALL</th>
+                              <th>Puducherry</th>
+                              <th>Other States</th>
+                              <th>NRI / NRI SP / OCI / FN</th>
+                          </tr>
+                    <tr>
+        			    <td class="">ARTS</td>
+        				<td><a href="https://drive.google.com/file/d/19U9o-Sn6TxzMgKiCr3Z6bfu-fnX0gKoz/view?usp=sharing" target="_BLANK">View</a></td>
+        				<td>-</td>
+        				<td>-</td>
+        				<td>-</td>	
+        			</tr>
+        			<tr>
+        			    <td class="">LAW</td>
+        				<td>-</td>
+        				<td><a href="https://drive.google.com/file/d/1gsAsPnnZ6BT41BWO6-EXqjcHH1gE11wv/view?usp=sharing" target="_BLANK">View</a></td>
+        				<td><a href="https://drive.google.com/file/d/1GgTJr_G7upSex2qB52_whTeTPyGJiZ3n/view?usp=sharing" target="_BLANK">View</a></td>
+        				<td>-</td>	
+        			</tr>
+        			<tr>
+        			    <td class="">AGRICULTURE &amp; HORTICULTURE</td>
+        				<td>-</td>
+        				<td><a href="https://drive.google.com/file/d/1nGUCZdmZaDO3-SDdLxhqWynoheQ1uaO9/view?usp=sharing" target="_BLANK">View</a></td>
+        				<td>-</td>
+        				<td>-</td>
+        			</tr>
+        			<tr>
+        			    <td class="">BIOLOGY BASED</td>
+        				<td>-</td>
+        				<td><a href="https://drive.google.com/file/d/1jLk0HhubDlPcvEd1IdZY9AOnXJmSnI_X/view?usp=sharing" target="_BLANK">View</a></td>
+        				<td><a href="https://drive.google.com/file/d/1AatFQPCqUry_6a-VeS7gQ8U9i14A610O/view?usp=sharing" target="_BLANK">View</a></td>
+        				<td>-</td>
+        			</tr>
+        			<tr>
+        			    <td class="">B.Sc. Nursing (Government Quota)<br><span style="color:#af0b0b;">(Based on PUDUCHERRY NURSING ENTRANCE TEST 2026)</span></td>
+        				<td>-</td>
+        				<td><a href="https://drive.google.com/file/d/1NF0LLJnGgViCss9f1Fz32fMYgYm2y6dH/view?usp=sharing" target="_BLANK">View</a></td>
+        				<td>-</td>
+        				<td>-</td>
+        			</tr>
+        			<tr>
+        			    <td class="">B.Sc. Nursing (Self-Supporting Quota)<br><span style="color:#af0b0b;">(Based on UG-NEET Score 2026)</span></td>
+        			    <td><a href="https://drive.google.com/file/d/10dviniHK0h3SZ4kY_GgHhcFzGpX_X7FQ/view?usp=sharing" target="_BLANK">View</a></td>
+        			</tr>
+        				<tr>
+        			    <td class="">B.Pharm. / Pharm.D. / D.Pharm./ B.Sc. Optometry</td>
+        				<td>-</td>
+        				<td><a href="https://drive.google.com/file/d/1kR4WAxdrvrZF7wMN3tnqg_AlxsUWEYQc/view?usp=sharing" target="_BLANK">View</a></td>
+        				<td><a href="https://drive.google.com/file/d/17KTQFvtoPOXHTxz2IINcvopbxvVfpQnP/view?usp=sharing" target="_BLANK">View</a></td>
+        				<td>-</td>
+        			</tr>
+        			<tr>
+        			    <td class="" style="width: 50%;">B.Tech. - <span style="color:#af0b0b;">(Based on H.Sc.Marks) <br>Other state B.Tech. merit list based on H.Sc. Marks will be operated after exhausting JEE based merit list</span></td>
+        				<td>-</td>
+        				<td><a href="https://drive.google.com/file/d/19c0VRY7sJ39MdaRQY96XVT23Yd5M7brh/view?usp=sharing" target="_BLANK">View</a></td>
+        				<td><a href="https://drive.google.com/file/d/13JgcybJ7y2IjyA-6TRXGRnX7s-p2Yk0X/view?usp=sharing" target="_BLANK">View</a></td>
+        				<td>-</td>
+        			</tr>
+        			<tr>
+        			    <td class="">B.Tech. - <span style="color:#af0b0b;">(Based on JEE Score)</span></td>
+        			    <td><a href="https://drive.google.com/file/d/1xzwErBsbC7fstOF81Nc0ChvVH5t7KKkX/view?usp=sharing" target="_BLANK">View</a></td>
+        			    <td>-</td>
+        			    <td><a href="https://drive.google.com/file/d/1AA5T3A75-3fjPtbE7_dnr4IWwzet_HoA/view?usp=sharing" target="_BLANK">View</a></td>
+        			    <td>-</td>
+        			</tr>
+        			<tr>
+        			    <td class="">B.TECH. (Food technology)</td>
+        			    <td>-</td>
+        				<td><a href="https://drive.google.com/file/d/1I0nwHx071y5TyFqLt1ToLJDYkh4aqBHY/view?usp=sharing" target="_BLANK">View</a></td>
+        				<td>-</td>	
+        				<td>-</td>	
+        			</tr>
+        		    <tr>
+        			    <td class="">DGNM</td>
+        				<td>-</td>
+        				<td><a href="https://drive.google.com/file/d/1eR6VMkUnHvok3ubRb4KCigIDil_La4Xz/view?usp=sharing" target="_BLANK">View</a></td>
+        				<td>-</td>
+        				<td>-</td>	
+        			</tr>
+        			<tr>
+        			    <td class="">A.N.M.</td>
+        				<td>-</td>
+        				<td><a href="https://drive.google.com/file/d/1q3pZLIYqbTzrtsrfQ9jnp8h1DFwolg8k/view?usp=sharing" target="_BLANK">View</a></td>
+        				<td>-</td>
+        				<td>-</td>	
+        			</tr>
+        			<tr>
+        			    <td class="">DIPLOMA COURSES</td>
+        				<td>-</td>
+        				<td><a href="https://drive.google.com/file/d/1FSYbkGbzuJn8mkO6tqVt1_4cjXH7XH1f/view?usp=sharing" target="_BLANK">View</a></td>
+        				<td>-</td>
+        				<td>-</td>	
+        			</tr>
+        			<tr>
+        			    <td class="">B.Voc.</td>
+        			    <td>-</td>
+        				<td><a href="https://drive.google.com/file/d/1_ywARzCQ4uWJdV7VbE6FQlgCucAw_EeX/view?usp=sharing" target="_BLANK">View</a></td>
+        				<td>-</td>	
+        				<td>-</td>	
+        			</tr>
+        			<tr>
+        			    <td class="">Persons with Disabilities - PWD</td>
+        			    <td>-</td>
+        			    <td><a href="https://drive.google.com/file/d/1fpW3lLWqi1KsyjemqwOkZDLPzzjrnoEf/view?usp=sharing" target="_BLANK">View</a></td>
+        			    <td>-</td>
+        			    <td>-</td>
+        			</tr>
+        			<tr>
+        			    <td class="">Agriculture - Vocational Stream</td>
+        			    <td>-</td>
+        			    <td><a href="https://drive.google.com/file/d/16nNfaAG593fr9zRROENRO2C63UpXDcOV/view?usp=sharing" target="_BLANK">View</a></td>
+        			    <td>-</td>
+        			    <td>-</td>
+        			</tr>
+        			<tr>
+        			    <td class="">Agriculture - Ward of farmer</td>
+        			    <td colspan="4"><span class="badge-nil">NIL</span></td>
+        			</tr>
+        				<tr>
+        			    <td class="">Agriculture - Village Extension Worker</td>
+        			    <td colspan="4"><span class="badge-nil">NIL</span></td>
+        			</tr>
+                </table>
+                </div>
+            </div>
+
+<style>
+   .result-notice {
+    text-align: center;
+    padding: 20px;
+    background: linear-gradient(135deg, #e0f7ff, #f0f9ff);
+    color: #0c5460;
+    font-size: 16px;
+    font-weight: 600;
+    border: 1px solid #b8e6f0;
+    border-radius: 8px;
+}
+
+.result-notice i {
+    font-size: 20px;
+    margin-right: 8px;
+    vertical-align: middle;
+}
+
+
+.view-list-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 1px;
+    padding: 6px 14px;
+    background: #e8f5e9;
+    color: #198754;
+    border: 1px solid #badbcc;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.view-list-btn:hover {
+    background: #004d40;
+    color: #fff;
+    text-decoration: none;
+}
+.merit-notice {
+    text-align: center;
+    padding: 20px;
+    background: linear-gradient(135deg, #004d40, #00695c);
+    color: #fff;
+    border-radius: 8px;
+}
+
+.notice-title {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    letter-spacing: 0.5px;
+}
+.notice-meta {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap; /* allows mobile stacking */
+}
+
+.notice-date {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,255,255,0.15);
+    color: #ffeb3b;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: 600;
+    border-left: 4px solid #ffeb3b;
+    white-space: nowrap;
+}
+
+.notice-alert {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.12);
+    padding: 8px 12px;
+    border-radius: 20px;
+    border-left: 4px solid #ffeb3b;
+    line-height: 1.4;
+}
+
+.notice-alert a {
+    color: #ffeb3b;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.notice-alert strong {
+    color: #ffeb3b;
+}
+
+@media (max-width: 768px) {
+    .notice-title {
+        font-size: 18px;
+    }
+
+    .notice-meta {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+html, body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    background-image: url('https://centacpuducherry.in/Grievance/assets/publish_img7.webp');
+    background-size: cover;       /* Cover full screen */
+    background-position: center;  /* Center image */
+    background-repeat: no-repeat; /* No repeating */
+    background-attachment: fixed; /* Fixed while scrolling */
+}
+.container {
+    background: rgba(255, 255, 255, 0);
+    border-radius: 12px;
+    padding: 15px;
+    /*margin-top: 15px;*/
+}
+.bg-white {
+    --bs-bg-opacity: 0.8 !important;
+}
+@keyframes glow {
+    0%, 100% {
+        text-shadow: 0 0 4px rgba(255, 235, 59, 0.4);
+    }
+    50% {
+        text-shadow: 0 0 12px rgba(255, 235, 59, 0.9);
+    }
+}
+
+.glow-highlight {
+    animation: glow 2s infinite;
+    color: #ffeb3b;
+    font-weight: 700;
+}
+</style>
+
+<script>
+document.querySelectorAll('td a').forEach(function(link) {
+    if (link.textContent.trim() === 'View') {
+        link.classList.add('view-list-btn');
+        link.innerHTML = '<i class="ri-eye-line"></i> View List';
+    }
+});
+</script>
+</body></html>
